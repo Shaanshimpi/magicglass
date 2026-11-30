@@ -1,12 +1,13 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { ProjectsHero } from '@/components/Projects/ProjectsHero'
 import { ProjectsFilterNav } from '@/components/Projects/ProjectsFilterNav'
 import { ProjectsGrid } from '@/components/Projects/ProjectsGrid'
-import { ProjectSpecModal } from '@/components/Projects/ProjectSpecModal'
 import { TrustBanner } from '@/components/TrustBanner/TrustBanner'
 import { ProjectItem, ProjectCategory } from '@/types/projects.types'
+import { getProjectSlug } from '@/lib/projectSlug'
 import { useLayoutContext } from '@/components/Shell/ClientLayoutShell'
 
 interface ProjectsClientContentProps {
@@ -20,10 +21,14 @@ export function ProjectsClientContent({
   heroProjects,
   trustBannerData,
 }: ProjectsClientContentProps) {
-  const { openQuoteDrawer, isLoaded } = useLayoutContext()
+  const router = useRouter()
+  const { isLoaded } = useLayoutContext()
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('ALL')
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
   const [highlightedProjectId, setHighlightedProjectId] = useState<string | null>(null)
+
+  const handleSelectProject = (project: ProjectItem) => {
+    router.push(`/projects/${getProjectSlug(project)}`)
+  }
 
   const projects = initialProjects
 
@@ -130,7 +135,7 @@ export function ProjectsClientContent({
       <ProjectsHero
         projects={projects}
         heroProjects={heroProjects}
-        onSelectProject={(project) => setSelectedProject(project)}
+        onSelectProject={handleSelectProject}
       />
 
       <ProjectsFilterNav
@@ -141,17 +146,11 @@ export function ProjectsClientContent({
 
       <ProjectsGrid
         projects={filteredProjects}
-        onSelectProject={(project) => setSelectedProject(project)}
+        onSelectProject={handleSelectProject}
         highlightedProjectId={highlightedProjectId}
       />
 
       <TrustBanner cmsData={trustBannerData} />
-
-      <ProjectSpecModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onOpenQuoteDrawer={openQuoteDrawer}
-      />
     </div>
   )
 }
