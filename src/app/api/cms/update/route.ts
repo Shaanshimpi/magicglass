@@ -239,6 +239,19 @@ export async function POST(req: Request) {
       }
     }
 
+    if (resolvedType === 'collection' && resolvedSlug === 'projects') {
+      try {
+        revalidatePath('/projects')
+        revalidatePath('/projects/[slug]', 'page')
+        const updatedSlug = resultRecord?.slug || resolvedItemSlug
+        if (updatedSlug) {
+          revalidatePath(`/projects/${updatedSlug}`)
+        }
+      } catch (err) {
+        console.warn('Project detail revalidation warning:', err)
+      }
+    }
+
     return NextResponse.json({ success: true, data: resultRecord })
   } catch (error: any) {
     console.error('Error in /api/cms/update:', error)

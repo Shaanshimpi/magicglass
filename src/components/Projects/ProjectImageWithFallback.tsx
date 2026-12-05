@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 
 interface ProjectImageWithFallbackProps {
@@ -23,6 +23,10 @@ export const ProjectImageWithFallback: React.FC<ProjectImageWithFallbackProps> =
   className,
 }) => {
   const [imgSrc, setImgSrc] = useState(src)
+
+  useEffect(() => {
+    setImgSrc(src)
+  }, [src])
 
   return (
     <Image

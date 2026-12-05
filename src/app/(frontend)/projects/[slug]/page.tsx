@@ -6,7 +6,8 @@ import { findProjectBySlug, getProjectSlug } from '@/lib/projectSlug'
 import { ProjectDetailView } from '@/components/Projects/ProjectDetailView'
 import { ProjectItem } from '@/types/projects.types'
 
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 const getCachedProjectsData = cache(async () => {
   return getProjectsPageCmsData()
