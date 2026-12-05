@@ -205,6 +205,32 @@ export async function POST(req: Request) {
       }
     }
 
+    if (resolvedType === 'collection' && resolvedSlug === 'projects') {
+      try {
+        const heroFeaturedDocs = await payload.find({
+          collection: 'projects',
+          where: { heroFeatured: { equals: true } },
+          sort: 'order',
+          limit: 100,
+        })
+        const currentProjectsGlobal: any = await payload.findGlobal({
+          slug: 'projects-page',
+          depth: 0,
+        })
+        await payload.updateGlobal({
+          slug: 'projects-page',
+          data: {
+            hero: {
+              ...(currentProjectsGlobal?.hero || {}),
+              featuredProjects: heroFeaturedDocs.docs.map((p: any) => p.id),
+            },
+          },
+        })
+      } catch (syncErr) {
+        console.warn('Failed to sync projects-page hero.featuredProjects:', syncErr)
+      }
+    }
+
     if (pathToRevalidate) {
       try {
         revalidatePath(pathToRevalidate)

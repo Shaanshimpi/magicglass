@@ -980,6 +980,9 @@ export async function getProjectsPageCmsData() {
   let heroProjects: any[] = []
   let pageGlobal: any = null
 
+  // Primary source of truth: projects marked with heroFeatured=true (managed via Dashboard & Projects collection)
+  heroProjects = allProjects.filter((p: any) => p.heroFeatured)
+
   try {
     const payload = await getPayloadClient()
     if (payload) {
@@ -988,7 +991,9 @@ export async function getProjectsPageCmsData() {
         depth: 2,
       })
 
+      // Fallback 1: Use projects-page global featuredProjects if no project has heroFeatured=true
       if (
+        heroProjects.length === 0 &&
         pageGlobal?.hero?.featuredProjects &&
         Array.isArray(pageGlobal.hero.featuredProjects) &&
         pageGlobal.hero.featuredProjects.length > 0
@@ -1018,11 +1023,6 @@ export async function getProjectsPageCmsData() {
     }
   } catch (err) {
     console.warn('Projects page global fetch failed, using fallback:', err)
-  }
-
-  // Fallback 1: Filter from allProjects by heroFeatured flag
-  if (heroProjects.length === 0) {
-    heroProjects = allProjects.filter((p: any) => p.heroFeatured)
   }
 
   // Fallback 2: If none flagged, take first 4 projects as safety fallback
