@@ -1,14 +1,15 @@
 import React from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Outfit, JetBrains_Mono } from 'next/font/google'
+import { Roboto, JetBrains_Mono } from 'next/font/google'
 import { SmoothScroll } from '@/components/SmoothScroll/SmoothScroll'
 import { ClientLayoutShell } from '@/components/Shell/ClientLayoutShell'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { getHeaderCmsData, getFooterCmsData, getQuoteDrawerCmsData } from '@/lib/cms'
 import './styles.css'
 
-const outfit = Outfit({
+const roboto = Roboto({
   subsets: ['latin'],
+  weight: ['300', '400', '500', '700'],
   variable: '--font-outfit',
   display: 'swap',
 })
@@ -111,7 +112,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${jetbrainsMono.variable}`}
+      className={`${roboto.variable} ${jetbrainsMono.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
