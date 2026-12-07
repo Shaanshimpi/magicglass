@@ -125,11 +125,16 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
   const [hoveredUrl, setHoveredUrl] = useState<string | null>(null)
   const [dynamicMedia, setDynamicMedia] = useState<MediaItem[]>([])
   const [isUploading, setIsUploading] = useState<boolean>(false)
+  const [uploadError, setUploadError] = useState<string | null>(null)
+  const [newlyUploadedUrls, setNewlyUploadedUrls] = useState<string[]>([])
   const [selectedUrls, setSelectedUrls] = useState<string[]>([])
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!isOpen) return
+    setUploadError(null)
+    setNewlyUploadedUrls([])
     setCustomUrlInput(currentValue || '')
     if (multiple) {
       const initial = currentValues && currentValues.length > 0
@@ -139,7 +144,7 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
     } else {
       setSelectedUrls(currentValue ? [currentValue] : [])
     }
-    fetch('/api/media')
+    fetch('/api/media', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.items)) {
@@ -155,35 +160,64 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
   }, [isOpen, multiple, currentValue, currentValues])
 
   const handleQuickUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
+    const files = Array.from(e.target.files || [])
+    if (files.length === 0) return
 
     setIsUploading(true)
+    setUploadError(null)
     try {
       const formData = new FormData()
-      formData.append('file', file)
+      for (const file of files) {
+        formData.append('files', file)
+      }
       formData.append('category', activeCategory === 'All' ? 'General' : activeCategory)
       const res = await fetch('/api/media', {
         method: 'POST',
         body: formData,
       })
       const data = await res.json()
-      if (data.success && data.item) {
-        const newItem: MediaItem = {
-          name: data.item.name || data.item.filename,
-          url: data.item.url,
-          category: data.item.category || 'General',
+      const rawUploaded = Array.isArray(data.uploaded) && data.uploaded.length > 0
+        ? data.uploaded
+        : (data.item ? [data.item] : [])
+
+      if (data.success && rawUploaded.length > 0) {
+        const newItems: MediaItem[] = rawUploaded.map((it: any) => ({
+          name: it.name || it.filename || 'Uploaded Image',
+          url: it.url,
+          category: it.category || 'User Uploads',
+        }))
+        const newUrls = newItems.map((it) => it.url)
+
+        setDynamicMedia((prev) => [
+          ...newItems,
+          ...prev.filter((p) => !newUrls.includes(p.url)),
+        ])
+        setNewlyUploadedUrls((prev) => [...newUrls, ...prev.filter((u) => !newUrls.includes(u))])
+
+        // Ensure newly uploaded image is immediately visible in the gallery
+        if (activeCategory !== 'All' && activeCategory !== 'Uploads') {
+          setActiveCategory('All')
         }
-        setDynamicMedia((prev) => [newItem, ...prev])
+        setSearchQuery('')
+        gridRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+
         if (multiple) {
-          setSelectedUrls((prev) => (prev.includes(data.item.url) ? prev : [...prev, data.item.url]))
+          setSelectedUrls((prev) => {
+            const next = [...prev]
+            for (const u of newUrls) {
+              if (!next.includes(u)) next.push(u)
+            }
+            return next
+          })
         } else {
-          onSelect(data.item.url)
-          onClose()
+          setSelectedUrls([newUrls[0]])
         }
+      } else {
+        setUploadError(data.error || 'Upload failed. Please try again.')
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to quick upload:', err)
+      setUploadError(err?.message || 'Upload failed. Please try again.')
     } finally {
       setIsUploading(false)
       if (fileInputRef.current) fileInputRef.current.value = ''
@@ -205,9 +239,13 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
     'Uploads',
   ]
 
+  const uploadedDynamicMedia = dynamicMedia.filter(
+    (d) => !PRESET_MEDIA_LIBRARY.some((p) => p.url === d.url)
+  )
+
   const allMedia = [
+    ...uploadedDynamicMedia,
     ...PRESET_MEDIA_LIBRARY,
-    ...dynamicMedia.filter((d) => !PRESET_MEDIA_LIBRARY.some((p) => p.url === d.url)),
   ]
 
   const filteredMedia = allMedia.filter((item) => {
@@ -333,7 +371,7 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            {multiple && (
+            {multiple ? (
               <button
                 type="button"
                 onClick={handleApplyMultiple}
@@ -354,7 +392,31 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
               >
                 <FiCheck strokeWidth={3} /> Apply Selection ({selectedUrls.length})
               </button>
-            )}
+            ) : newlyUploadedUrls.length > 0 && selectedUrls[0] ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onSelect(selectedUrls[0])
+                  onClose()
+                }}
+                style={{
+                  padding: '7px 18px',
+                  borderRadius: '6px',
+                  border: 'none',
+                  background: 'linear-gradient(135deg, #c5a880, #9f825b)',
+                  color: '#000',
+                  fontWeight: 600,
+                  fontSize: '12px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  boxShadow: '0 2px 8px rgba(197, 168, 128, 0.35)',
+                }}
+              >
+                <FiCheck strokeWidth={3} /> Use Uploaded Image
+              </button>
+            ) : null}
             <button
               onClick={onClose}
               style={{
@@ -434,8 +496,9 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
             <input
               type="file"
               ref={fileInputRef}
+              multiple={multiple}
               style={{ display: 'none' }}
-              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml,image/avif"
               onChange={handleQuickUpload}
             />
 
@@ -461,9 +524,24 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
               }}
             >
               {isUploading ? <FiLoader /> : <FiUploadCloud />}
-              <span>{isUploading ? 'Uploading...' : 'Upload Image'}</span>
+              <span>{isUploading ? 'Uploading...' : multiple ? 'Upload Images' : 'Upload Image'}</span>
             </button>
           </div>
+
+          {uploadError && (
+            <div
+              style={{
+                padding: '8px 12px',
+                borderRadius: '6px',
+                background: 'rgba(239, 68, 68, 0.12)',
+                border: '1px solid rgba(239, 68, 68, 0.35)',
+                color: '#fca5a5',
+                fontSize: '12px',
+              }}
+            >
+              {uploadError}
+            </div>
+          )}
 
           {/* Category Tabs */}
           <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2 }}>
@@ -493,6 +571,7 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
 
         {/* Non-overlapping Square Media Tiles Grid */}
         <div
+          ref={gridRef}
           style={{
             flex: 1,
             minHeight: 0,
@@ -508,7 +587,8 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
           {filteredMedia.map((item) => {
             const isSelected = multiple
               ? selectedUrls.includes(item.url)
-              : currentValue === item.url
+              : selectedUrls.includes(item.url) || currentValue === item.url
+            const isNewUpload = newlyUploadedUrls.includes(item.url)
             const selectedOrder = multiple && isSelected
               ? selectedUrls.indexOf(item.url) + 1
               : null
@@ -563,6 +643,28 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
                     }}
                     unoptimized={true}
                   />
+
+                  {/* New Upload Badge */}
+                  {isNewUpload && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: 6,
+                        left: 6,
+                        background: 'rgba(16, 185, 129, 0.92)',
+                        color: '#fff',
+                        padding: '2px 6px',
+                        borderRadius: '4px',
+                        fontSize: '9px',
+                        fontWeight: 700,
+                        letterSpacing: '0.04em',
+                        zIndex: 3,
+                        boxShadow: '0 2px 6px rgba(0, 0, 0, 0.5)',
+                      }}
+                    >
+                      NEW
+                    </div>
+                  )}
 
                   {/* Selected Checkmark / Order Badge */}
                   {isSelected && (

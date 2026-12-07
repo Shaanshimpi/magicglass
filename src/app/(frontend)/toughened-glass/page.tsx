@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation'
 import { PdpClientContent } from '@/components/PDP/PdpClientContent'
 import { getPdpProductCmsData } from '@/lib/cms'
 
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 export const metadata: Metadata = {
   title: 'Toughened Glass | Fortified Safety Glass Processing',
   description:

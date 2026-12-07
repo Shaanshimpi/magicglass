@@ -134,7 +134,7 @@ export const MediaLibraryView: React.FC = () => {
   const fetchMedia = async () => {
     setLoading(true)
     try {
-      const res = await fetch('/api/media')
+      const res = await fetch('/api/media', { cache: 'no-store' })
       const data = await res.json()
       if (data.success && Array.isArray(data.media)) {
         setMediaList(data.media)
@@ -175,8 +175,16 @@ export const MediaLibraryView: React.FC = () => {
       if (data.success && Array.isArray(data.uploaded)) {
         setUploadProgress(100)
         showToast(`Successfully uploaded ${data.uploaded.length} asset(s)!`)
-        // Prepend uploaded files
-        setMediaList((prev) => [...data.uploaded, ...prev])
+        // Prepend uploaded files and ensure they are immediately visible in the gallery
+        const uploadedUrls = new Set(data.uploaded.map((u: MediaItem) => u.url))
+        setMediaList((prev) => [
+          ...data.uploaded,
+          ...prev.filter((item) => !uploadedUrls.has(item.url)),
+        ])
+        if (activeCategory !== 'All' && activeCategory !== 'User Uploads') {
+          setActiveCategory('All')
+        }
+        setSearchQuery('')
       } else {
         showToast(data.error || 'Upload failed')
       }
@@ -184,6 +192,7 @@ export const MediaLibraryView: React.FC = () => {
       console.error('Upload error:', err)
       showToast('Error uploading file(s)')
     } finally {
+      if (fileInputRef.current) fileInputRef.current.value = ''
       setTimeout(() => {
         setUploading(false)
         setUploadProgress(0)

@@ -9,7 +9,8 @@ interface ProductDetailPageProps {
   params: Promise<{ id: string }> | { id: string }
 }
 
-export const revalidate = 3600 // Cache static generation with 1h ISR
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 export async function generateStaticParams() {
   return Object.keys(PDP_MOCK_DATA).map((id) => ({

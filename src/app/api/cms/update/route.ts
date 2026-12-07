@@ -14,27 +14,9 @@ const UPLOAD_REL_KEYS = new Set([
   'avatar',
 ])
 
-// Helper to sanitize collection data before updating or inserting into Payload CMS
+// Helper to sanitize collection data recursively before updating or inserting into Payload CMS
 function sanitizeCollectionData(item: any): any {
-  if (!item || typeof item !== 'object') return item
-  const clean = { ...item }
-  delete clean.id
-  delete clean.createdAt
-  delete clean.updatedAt
-
-  // Convert populated upload relation objects to ID or null
-  for (const key of UPLOAD_REL_KEYS) {
-    if (clean[key] !== undefined) {
-      if (clean[key] && typeof clean[key] === 'object') {
-        clean[key] = clean[key].id || null
-      } else if (typeof clean[key] === 'string' && isNaN(Number(clean[key]))) {
-        // If someone passed a string URL directly in the upload relation field, clear it
-        clean[key] = null
-      }
-    }
-  }
-
-  return clean
+  return sanitizeGlobalData(item, true)
 }
 
 // Helper to sanitize global data recursively (preserving nested array item `id` text fields)

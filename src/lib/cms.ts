@@ -1047,8 +1047,45 @@ export async function getIndustrySolutionCmsData() {
   try {
     const payload = await getPayloadClient()
     if (payload) {
-      const data = await payload.findGlobal({ slug: 'industry-solution-page' })
-      if (data && data.industries && data.industries.length > 0) {
+      const data = (await payload.findGlobal({ slug: 'industry-solution-page' })) as any
+      if (
+        data &&
+        (data.hero?.title ||
+          data.hero?.heroImage ||
+          data.hero?.heroImageUrl ||
+          (data.industries && data.industries.length > 0))
+      ) {
+        const industriesSource =
+          Array.isArray(data.industries) && data.industries.length > 0
+            ? data.industries.map((ind: any) => {
+                const mainImg = getMediaUrl(ind.image, ind.imageUrl)
+                const multiImgs =
+                  Array.isArray(ind.images) && ind.images.length > 0
+                    ? Array.from(
+                        new Set(
+                          ind.images
+                            .map((img: any) =>
+                              typeof img === 'string' ? img : getMediaUrl(img?.image, img?.imageUrl)
+                            )
+                            .filter(Boolean) as string[]
+                        )
+                      )
+                    : mainImg
+                    ? [mainImg]
+                    : []
+
+                return {
+                  id: ind.id,
+                  title: ind.title,
+                  subtitle: ind.subtitle || '',
+                  image: mainImg,
+                  images: multiImgs,
+                  specs: ind.specs || '',
+                  description: ind.description || '',
+                }
+              })
+            : industrySolutionsMock.industries
+
         return {
           page: {
             title: data.hero?.title || industrySolutionsMock.page.title,
@@ -1056,30 +1093,20 @@ export async function getIndustrySolutionCmsData() {
             mainTitle: industrySolutionsMock.page.mainTitle,
             indexNumber: data.hero?.indexNumber || '04',
             category: data.hero?.category || industrySolutionsMock.page.category,
-            heroImage: getMediaUrl(data.hero?.heroImage, data.hero?.heroImageUrl || industrySolutionsMock.page.heroImage),
-            fullWidthImage: getMediaUrl(data.hero?.heroImage, data.hero?.heroImageUrl || industrySolutionsMock.page.fullWidthImage),
+            heroImage: getMediaUrl(
+              data.hero?.heroImage,
+              data.hero?.heroImageUrl || industrySolutionsMock.page.heroImage
+            ),
+            fullWidthImage: getMediaUrl(
+              data.hero?.heroImage,
+              data.hero?.heroImageUrl || industrySolutionsMock.page.fullWidthImage
+            ),
             ctaText: 'Enquire Now',
             eyebrow: '◆ INDUSTRY SOLUTIONS',
             subheading: data.hero?.subheading || industrySolutionsMock.page.subheading,
             introDescription: industrySolutionsMock.page.introDescription,
           },
-          industries: data.industries.map((ind: any) => {
-            const mainImg = getMediaUrl(ind.image, ind.imageUrl)
-            const multiImgs =
-              Array.isArray(ind.images) && ind.images.length > 0
-                ? Array.from(new Set(ind.images.map((img: any) => typeof img === 'string' ? img : getMediaUrl(img?.image, img?.imageUrl)).filter(Boolean) as string[]))
-                : (mainImg ? [mainImg] : [])
-
-            return {
-              id: ind.id,
-              title: ind.title,
-              subtitle: ind.subtitle || '',
-              image: mainImg,
-              images: multiImgs,
-              specs: ind.specs || '',
-              description: ind.description || '',
-            }
-          }),
+          industries: industriesSource,
         }
       }
     }
@@ -1176,8 +1203,26 @@ export async function getContactUsCmsData() {
   try {
     const payload = await getPayloadClient()
     if (payload) {
-      const data = await payload.findGlobal({ slug: 'contact-us-page' })
-      if (data && data.contactCards && data.contactCards.length > 0) {
+      const data = (await payload.findGlobal({ slug: 'contact-us-page' })) as any
+      if (
+        data &&
+        (data.hero?.title ||
+          data.hero?.heroImage ||
+          data.hero?.heroImageUrl ||
+          (data.contactCards && data.contactCards.length > 0))
+      ) {
+        const contactCardsSource =
+          Array.isArray(data.contactCards) && data.contactCards.length > 0
+            ? data.contactCards.map((card: any) => ({
+                id: card.id,
+                title: card.title,
+                detail: card.detail,
+                icon: card.icon || 'location',
+                actionText: card.actionText || '',
+                actionUrl: card.actionUrl || null,
+              }))
+            : contactUsMock.contactCards
+
         return {
           page: {
             title: data.hero?.title || contactUsMock.page.title,
@@ -1185,20 +1230,16 @@ export async function getContactUsCmsData() {
             mainTitle: contactUsMock.page.mainTitle,
             indexNumber: data.hero?.indexNumber || '06',
             category: data.hero?.category || contactUsMock.page.category,
-            heroImage: getMediaUrl(data.hero?.heroImage, data.hero?.heroImageUrl || contactUsMock.page.heroImage),
+            heroImage: getMediaUrl(
+              data.hero?.heroImage,
+              data.hero?.heroImageUrl || contactUsMock.page.heroImage
+            ),
             ctaText: 'Contact Now',
             eyebrow: '◆ GET IN TOUCH',
             subheading: data.hero?.subheading || contactUsMock.page.subheading,
             introDescription: contactUsMock.page.introDescription,
           },
-          contactCards: data.contactCards.map((card: any) => ({
-            id: card.id,
-            title: card.title,
-            detail: card.detail,
-            icon: card.icon || 'location',
-            actionText: card.actionText || '',
-            actionUrl: card.actionUrl || null,
-          })),
+          contactCards: contactCardsSource,
           mapEmbedUrl: data.mapEmbedUrl || contactUsMock.mapEmbedUrl,
         }
       }
