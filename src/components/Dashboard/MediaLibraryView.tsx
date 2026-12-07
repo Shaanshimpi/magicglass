@@ -170,9 +170,25 @@ export const MediaLibraryView: React.FC = () => {
         body: formData,
       })
       setUploadProgress(85)
-      const data = await res.json()
 
-      if (data.success && Array.isArray(data.uploaded)) {
+      const contentType = res.headers.get('content-type') || ''
+      let data: any = null
+      if (contentType.includes('application/json')) {
+        data = await res.json()
+      } else {
+        const text = await res.text()
+        throw new Error(
+          res.status === 413
+            ? 'Upload failed (413): Image file is too large for the server limit.'
+            : `Upload failed (HTTP ${res.status}): ${text.slice(0, 140) || res.statusText}`
+        )
+      }
+
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || `Upload failed (HTTP ${res.status} ${res.statusText})`)
+      }
+
+      if (Array.isArray(data.uploaded)) {
         setUploadProgress(100)
         showToast(`Successfully uploaded ${data.uploaded.length} asset(s)!`)
         // Prepend uploaded files and ensure they are immediately visible in the gallery
@@ -190,7 +206,7 @@ export const MediaLibraryView: React.FC = () => {
       }
     } catch (err: any) {
       console.error('Upload error:', err)
-      showToast('Error uploading file(s)')
+      showToast(err?.message || 'Error uploading file(s)')
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = ''
       setTimeout(() => {

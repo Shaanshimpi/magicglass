@@ -4,7 +4,7 @@ import path from 'path'
 import sharp from 'sharp'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
+import { S3Client, PutObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3'
 
 export interface MediaItemDto {
   id: string
@@ -113,6 +113,48 @@ export async function GET(req: Request) {
       console.warn('Payload CMS media collection query skipped:', err)
     }
 
+    // 1b. Also list objects directly from Cloudflare R2 so uploads not in Payload DB still appear
+    try {
+      const listRes = await r2Client.send(
+        new ListObjectsV2Command({
+          Bucket: R2_BUCKET,
+          MaxKeys: 250,
+        })
+      )
+      const r2Objects = (listRes.Contents || [])
+        .filter((obj) => obj.Key && /\.(png|jpe?g|webp|svg|gif|avif)$/i.test(obj.Key))
+        .sort((a, b) => (b.LastModified?.getTime() || 0) - (a.LastModified?.getTime() || 0))
+
+      for (const obj of r2Objects) {
+        const key = obj.Key!
+        const docUrl = `${R2_PUBLIC_BASE}/${key}`
+        if (visitedUrls.has(docUrl)) continue
+        visitedUrls.add(docUrl)
+
+        const ext = path.extname(key).replace('.', '').toUpperCase() || 'IMAGE'
+        const cleanName = path
+          .basename(key, path.extname(key))
+          .replace(/-\d{10,}$/, '')
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, (c) => c.toUpperCase())
+
+        results.push({
+          id: docUrl,
+          name: cleanName || key,
+          url: docUrl,
+          category: 'User Uploads',
+          width: 0,
+          height: 0,
+          size: obj.Size || 0,
+          aspect: '1:1',
+          format: ext,
+          createdAt: obj.LastModified ? obj.LastModified.toISOString() : new Date(0).toISOString(),
+        })
+      }
+    } catch (r2ListErr) {
+      console.warn('Cloudflare R2 object listing skipped:', r2ListErr)
+    }
+
     // 2. Safe local directory scan in public/images (works on both local & Vercel bundled output)
     const scannedDirs = [
       { dir: 'public/images/products/heroes', category: 'Heroes & Banners' },
@@ -162,8 +204,15 @@ export async function GET(req: Request) {
       }
     }
 
+    // Keep User Uploads sorted latest-first at the top, followed by static library assets
+    const userUploads = results
+      .filter((r) => r.category === 'User Uploads')
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    const libraryAssets = results.filter((r) => r.category !== 'User Uploads')
+    const orderedResults = [...userUploads, ...libraryAssets]
+
     // Filter results
-    let filtered = results
+    let filtered = orderedResults
     if (categoryFilter && categoryFilter !== 'All') {
       filtered = filtered.filter((r) => r.category.toLowerCase() === categoryFilter.toLowerCase())
     }

@@ -8,6 +8,7 @@ interface MediaItem {
   name: string
   url: string
   category: string
+  createdAt?: string
 }
 
 const PRESET_MEDIA_LIBRARY: MediaItem[] = [
@@ -145,18 +146,30 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
       setSelectedUrls(currentValue ? [currentValue] : [])
     }
     fetch('/api/media', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.items)) {
+      .then(async (res) => {
+        const contentType = res.headers.get('content-type') || ''
+        if (!contentType.includes('application/json')) {
+          const text = await res.text()
+          throw new Error(`Failed to load media (HTTP ${res.status}): ${text.slice(0, 140) || res.statusText}`)
+        }
+        const data = await res.json()
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || `Failed to load media (HTTP ${res.status})`)
+        }
+        if (Array.isArray(data.items)) {
           const mapped: MediaItem[] = data.items.map((it: any) => ({
             name: it.name || it.filename,
             url: it.url,
             category: it.category || 'General',
+            createdAt: it.createdAt,
           }))
           setDynamicMedia(mapped)
         }
       })
-      .catch((err) => console.warn('Could not load dynamic media in picker:', err))
+      .catch((err: any) => {
+        console.warn('Could not load dynamic media in picker:', err)
+        setUploadError(err?.message || 'Could not load uploaded media from server.')
+      })
   }, [isOpen, multiple, currentValue, currentValues])
 
   const handleQuickUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -175,16 +188,34 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
         method: 'POST',
         body: formData,
       })
-      const data = await res.json()
+
+      const contentType = res.headers.get('content-type') || ''
+      let data: any = null
+      if (contentType.includes('application/json')) {
+        data = await res.json()
+      } else {
+        const text = await res.text()
+        throw new Error(
+          res.status === 413
+            ? 'Upload failed (413): Image file is too large for the server limit.'
+            : `Upload failed (HTTP ${res.status}): ${text.slice(0, 180) || res.statusText}`
+        )
+      }
+
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || `Upload failed (HTTP ${res.status} ${res.statusText})`)
+      }
+
       const rawUploaded = Array.isArray(data.uploaded) && data.uploaded.length > 0
         ? data.uploaded
         : (data.item ? [data.item] : [])
 
-      if (data.success && rawUploaded.length > 0) {
+      if (rawUploaded.length > 0) {
         const newItems: MediaItem[] = rawUploaded.map((it: any) => ({
           name: it.name || it.filename || 'Uploaded Image',
           url: it.url,
           category: it.category || 'User Uploads',
+          createdAt: it.createdAt || new Date().toISOString(),
         }))
         const newUrls = newItems.map((it) => it.url)
 
@@ -213,7 +244,7 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
           setSelectedUrls([newUrls[0]])
         }
       } else {
-        setUploadError(data.error || 'Upload failed. Please try again.')
+        setUploadError(data.error || 'Upload succeeded but server returned no media item.')
       }
     } catch (err: any) {
       console.error('Failed to quick upload:', err)
@@ -239,9 +270,13 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
     'Uploads',
   ]
 
-  const uploadedDynamicMedia = dynamicMedia.filter(
-    (d) => !PRESET_MEDIA_LIBRARY.some((p) => p.url === d.url)
-  )
+  const uploadedDynamicMedia = dynamicMedia
+    .filter((d) => !PRESET_MEDIA_LIBRARY.some((p) => p.url === d.url))
+    .sort((a, b) => {
+      const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0
+      const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0
+      return bTime - aTime
+    })
 
   const allMedia = [
     ...uploadedDynamicMedia,
