@@ -241,11 +241,19 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({ cmsData }) =
 
       {/* 1. PDP Hero Section */}
       <PdpHero
-        indexNumber={page.indexNumber}
         title={page.title}
         subheading={page.subheading}
         category={page.category}
         heroImage={page.heroImage}
+        description="Connect with our engineering and sales team in Pune for custom architectural glass specifications, technical datasheets, and project quotations."
+        primaryCta="REQUEST TECHNICAL QUOTE"
+        onCtaClick={openQuoteDrawer}
+        metrics={[
+          { label: 'Facility Location', value: 'Pune, India', sub: 'Chakan Industrial Belt' },
+          { label: 'Response Time', value: '< 24 Hours', sub: 'Dedicated Engineering Desk' },
+          { label: 'Standards', value: 'EN 12150 / ISO', sub: 'Certified Architectural Glazing' },
+          { label: 'Operations', value: '24/7 Production', sub: 'Continuous Processing Lines' },
+        ]}
       />
 
       {/* 2. Contact Information Cards Grid (4 Cards) */}

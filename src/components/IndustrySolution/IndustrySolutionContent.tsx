@@ -139,11 +139,19 @@ export const IndustrySolutionContent: React.FC<IndustrySolutionContentProps> = (
     <div style={{ paddingTop: '70px', backgroundColor: 'var(--color-black)', color: 'var(--color-taupe)' }}>
       {/* 1. PDP Hero Section */}
       <PdpHero
-        indexNumber={page.indexNumber}
         title={page.title}
         subheading={page.introDescription}
         category={page.category}
         heroImage={page.heroImage}
+        description="Our industry solution collection is defined by exceptional engineering, refined aesthetics, and enduring quality. Get every architectural and industrial glass application under one roof."
+        primaryCta="REQUEST ENQUIRY"
+        onCtaClick={openQuoteDrawer}
+        metrics={[
+          { label: 'Applications', value: 'All Sectors', sub: 'Architectural & Industrial' },
+          { label: 'Max Processing', value: '4000 × 2500 mm', sub: 'Oversized Custom Formats' },
+          { label: 'Compliance', value: 'EN 12150 / ASTM', sub: 'International Safety Standards' },
+          { label: 'Quality System', value: 'ISO 9001:2015', sub: 'Certified Precision Processing' },
+        ]}
       />
 
       {/* 2. Conventional Ordered Grid Section */}

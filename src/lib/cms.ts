@@ -1098,7 +1098,46 @@ export async function getInfrastructureCmsData() {
     const payload = await getPayloadClient()
     if (payload) {
       const data = (await payload.findGlobal({ slug: 'infrastructure-page' })) as any
-      if (data && data.industries && data.industries.length > 0) {
+      if (
+        data &&
+        (data.hero?.title ||
+          data.hero?.heroImage ||
+          data.hero?.heroImageUrl ||
+          (data.industries && data.industries.length > 0))
+      ) {
+        const industriesSource =
+          Array.isArray(data.industries) && data.industries.length > 0
+            ? data.industries.map((item: any) => {
+                const mainImg = getMediaUrl(item.image, item.imageUrl)
+                const multiImgs =
+                  Array.isArray(item.images) && item.images.length > 0
+                    ? Array.from(
+                        new Set(
+                          item.images
+                            .map((img: any) =>
+                              typeof img === 'string' ? img : getMediaUrl(img?.image, img?.imageUrl)
+                            )
+                            .filter(Boolean) as string[]
+                        )
+                      )
+                    : mainImg
+                    ? [mainImg]
+                    : []
+
+                return {
+                  id: item.id,
+                  title: item.title,
+                  subtitle: item.subtitle || '',
+                  image: mainImg,
+                  images: multiImgs,
+                  objectPosition:
+                    item.objectPosition || (item.id === 'toughening-plant' ? 'right center' : undefined),
+                  specs: item.specs || '',
+                  description: item.description || '',
+                }
+              })
+            : infrastructureMock.industries
+
         return {
           page: {
             title: data.hero?.title || infrastructureMock.page.title,
@@ -1106,31 +1145,20 @@ export async function getInfrastructureCmsData() {
             mainTitle: infrastructureMock.page.mainTitle,
             indexNumber: data.hero?.indexNumber || '05',
             category: data.hero?.category || infrastructureMock.page.category,
-            heroImage: getMediaUrl(data.hero?.heroImage, data.hero?.heroImageUrl || infrastructureMock.page.heroImage),
-            fullWidthImage: getMediaUrl(data.hero?.heroImage, data.hero?.heroImageUrl || infrastructureMock.page.fullWidthImage),
+            heroImage: getMediaUrl(
+              data.hero?.heroImage,
+              data.hero?.heroImageUrl || infrastructureMock.page.heroImage
+            ),
+            fullWidthImage: getMediaUrl(
+              data.hero?.heroImage,
+              data.hero?.heroImageUrl || infrastructureMock.page.fullWidthImage
+            ),
             ctaText: 'Enquire Now',
             eyebrow: '◆ OUR INFRASTRUCTURE',
             subheading: data.hero?.subheading || infrastructureMock.page.subheading,
             introDescription: infrastructureMock.page.introDescription,
           },
-          industries: data.industries.map((item: any) => {
-            const mainImg = getMediaUrl(item.image, item.imageUrl)
-            const multiImgs =
-              Array.isArray(item.images) && item.images.length > 0
-                ? Array.from(new Set(item.images.map((img: any) => typeof img === 'string' ? img : getMediaUrl(img?.image, img?.imageUrl)).filter(Boolean) as string[]))
-                : (mainImg ? [mainImg] : [])
-
-            return {
-              id: item.id,
-              title: item.title,
-              subtitle: item.subtitle || '',
-              image: mainImg,
-              images: multiImgs,
-              objectPosition: item.objectPosition || (item.id === 'toughening-plant' ? 'right center' : undefined),
-              specs: item.specs || '',
-              description: item.description || '',
-            }
-          }),
+          industries: industriesSource,
         }
       }
     }

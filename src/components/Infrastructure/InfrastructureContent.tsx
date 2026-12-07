@@ -175,6 +175,7 @@ export const InfrastructureBody: React.FC<InfrastructureContentProps> = ({ cmsDa
 }
 
 export const InfrastructureContent: React.FC<InfrastructureContentProps> = ({ cmsData }) => {
+  const { openQuoteDrawer } = useLayoutContext()
   const data = cmsData || (mockData as { page: any; industries: InfrastructureItem[] })
   const { page } = data
 
@@ -182,11 +183,22 @@ export const InfrastructureContent: React.FC<InfrastructureContentProps> = ({ cm
     <div style={{ paddingTop: '70px', backgroundColor: 'var(--color-black)', color: 'var(--color-taupe)' }}>
       {/* 1. PDP Hero Section */}
       <PdpHero
-        indexNumber={page.indexNumber}
         title={page.title}
         subheading={page.introDescription}
         category={page.category}
         heroImage={page.heroImage}
+        description={
+          page.description ||
+          'We uphold the pinnacle of manufacturing resilience, quality, and operational continuity. Equipped with dual automated CNC cutting lines, twin forced-convection tempering furnaces, and dedicated generator backups.'
+        }
+        primaryCta={page.ctaText ? page.ctaText.toUpperCase() : 'ENQUIRE ABOUT FACILITIES'}
+        onCtaClick={openQuoteDrawer}
+        metrics={[
+          { label: 'Line Redundancy', value: '100% Dual', sub: 'Zero Single Point of Failure' },
+          { label: 'Max Processing', value: '4000 × 2500 mm', sub: 'Oversized Architectural Sheets' },
+          { label: 'Convection Tempering', value: '650 °C', sub: 'Twin Forced-Air Furnaces' },
+          { label: 'Power Continuity', value: '24/7 Redundant', sub: 'Dedicated Industrial Diesel Gensets' },
+        ]}
       />
 
       {/* 2. Conventional Ordered Grid Section */}

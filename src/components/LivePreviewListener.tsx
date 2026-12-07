@@ -14,7 +14,13 @@ export const LivePreviewListener: React.FC = () => {
         const selector = `[data-cms-field="${fieldPath}"], [data-cms-field="hero_${cleanField}"], [data-cms-field="${cleanField}"]`
         const targetElement = document.querySelector(selector)
         if (targetElement) {
-          targetElement.textContent = value
+          if (targetElement.tagName === 'IMG') {
+            const img = targetElement as HTMLImageElement
+            img.src = value
+            img.srcset = ''
+          } else {
+            targetElement.textContent = value
+          }
           targetElement.classList.add('cms-field-highlight')
           setTimeout(() => {
             targetElement.classList.remove('cms-field-highlight')

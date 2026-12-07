@@ -3,6 +3,17 @@ import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import { revalidatePath } from 'next/cache'
 
+const UPLOAD_REL_KEYS = new Set([
+  'image',
+  'heroImage',
+  'facilityImage',
+  'bgImage',
+  'logo',
+  'featuredImage',
+  'portrait',
+  'avatar',
+])
+
 // Helper to sanitize collection data before updating or inserting into Payload CMS
 function sanitizeCollectionData(item: any): any {
   if (!item || typeof item !== 'object') return item
@@ -12,8 +23,7 @@ function sanitizeCollectionData(item: any): any {
   delete clean.updatedAt
 
   // Convert populated upload relation objects to ID or null
-  const relKeys = ['image', 'heroImage', 'facilityImage', 'bgImage', 'logo', 'featuredImage', 'portrait', 'avatar']
-  for (const key of relKeys) {
+  for (const key of UPLOAD_REL_KEYS) {
     if (clean[key] !== undefined) {
       if (clean[key] && typeof clean[key] === 'object') {
         clean[key] = clean[key].id || null
@@ -24,6 +34,33 @@ function sanitizeCollectionData(item: any): any {
     }
   }
 
+  return clean
+}
+
+// Helper to sanitize global data recursively (preserving nested array item `id` text fields)
+function sanitizeGlobalData(value: any, isRoot = true): any {
+  if (Array.isArray(value)) {
+    return value.map((entry) => sanitizeGlobalData(entry, false))
+  }
+  if (!value || typeof value !== 'object') return value
+
+  const clean: Record<string, any> = {}
+  for (const [key, val] of Object.entries(value)) {
+    if (isRoot && (key === 'id' || key === 'globalType' || key === 'createdAt' || key === 'updatedAt')) {
+      continue
+    }
+    if (UPLOAD_REL_KEYS.has(key)) {
+      if (val && typeof val === 'object' && !Array.isArray(val)) {
+        clean[key] = (val as any).id || null
+      } else if (typeof val === 'string' && isNaN(Number(val))) {
+        clean[key] = null
+      } else {
+        clean[key] = val
+      }
+    } else {
+      clean[key] = sanitizeGlobalData(val, false)
+    }
+  }
   return clean
 }
 
@@ -115,7 +152,7 @@ export async function POST(req: Request) {
       if (resolvedType === 'global') {
         resultRecord = await payload.updateGlobal({
           slug: resolvedSlug as any,
-          data,
+          data: sanitizeGlobalData(data),
         })
       } else if (resolvedType === 'collection') {
         if (Array.isArray(data)) {

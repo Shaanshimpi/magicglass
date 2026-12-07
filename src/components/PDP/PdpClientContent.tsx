@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { useLayoutContext } from '@/components/Shell/ClientLayoutShell'
 import { PdpProductDetail, PdpRelatedProductItem } from './pdpData'
 import { PdpHero } from './PdpHero'
 import { PdpGeneralInfo } from './PdpGeneralInfo'
@@ -60,14 +61,30 @@ export const PdpClientContent: React.FC<PdpClientContentProps> = ({
   featuredProjects,
   relatedProducts,
 }) => {
+  const { openQuoteDrawer } = useLayoutContext()
+
+  const heroMetrics =
+    product.specs && product.specs.length > 0
+      ? product.specs.slice(0, 4).map((s) => ({
+          label: s.label,
+          value: s.value,
+        }))
+      : product.characteristics.slice(0, 4).map((c, idx) => ({
+          label: `Key Spec 0${idx + 1}`,
+          value: c,
+        }))
+
   return (
     <div style={{ paddingTop: '70px', backgroundColor: 'var(--color-black)', color: 'var(--color-taupe)' }}>
       <PdpHero
-        indexNumber={product.indexNumber}
         title={product.title}
         subheading={product.subheading}
         category={product.category}
         heroImage={product.heroImage}
+        description={product.introSummary}
+        primaryCta="REQUEST TECHNICAL QUOTE"
+        onCtaClick={openQuoteDrawer}
+        metrics={heroMetrics}
       />
       <PdpBodyContent
         product={product}

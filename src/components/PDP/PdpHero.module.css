@@ -135,28 +135,34 @@
 }
 
 .swissDataCell {
-  padding: 1.5rem 1.25rem 1.5rem 0;
+  padding: 1rem 1.25rem;
   border-right: 1px solid #e2e8f0;
+}
+
+.swissDataCell:first-child {
+  padding-left: 0;
 }
 
 .swissDataCell:last-child {
   border-right: none;
+  padding-right: 0;
 }
 
 .swissCellVal {
   font-family: var(--font-outfit), sans-serif;
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
   color: #0f172a;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .swissCellLbl {
   font-family: var(--font-mono), monospace;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   color: #64748b;
   text-transform: uppercase;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
 }
 
 .swissCellSub {

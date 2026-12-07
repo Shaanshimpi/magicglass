@@ -13,7 +13,6 @@ export interface PdpHeroMetric {
 }
 
 interface PdpHeroProps {
-  indexNumber?: string
   title: string
   subheading?: string
   category: string
@@ -25,7 +24,6 @@ interface PdpHeroProps {
 }
 
 export const PdpHero: React.FC<PdpHeroProps> = ({
-  indexNumber,
   title,
   subheading,
   category,
@@ -49,9 +47,6 @@ export const PdpHero: React.FC<PdpHeroProps> = ({
         {/* Top Swiss Index Bar with Hairline Dividers */}
         <div className={styles.swissIndexBar}>
           <div className={styles.swissLeftIndex}>
-            <span className={styles.swissRefTag}>
-              SPEC.MG // {indexNumber || '05'}
-            </span>
             <span className={styles.swissCategory} data-cms-field="category">
               {category}
             </span>
@@ -130,6 +125,7 @@ export const PdpHero: React.FC<PdpHeroProps> = ({
             sizes="(max-width: 1360px) 100vw, 1360px"
             quality={85}
             className={styles.swissImage}
+            data-cms-field="heroImageUrl"
             onError={() => setSrc(DEFAULT_HERO_FALLBACK)}
           />
           <div className={styles.swissImageCoords}>
