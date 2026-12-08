@@ -18,7 +18,7 @@ interface LoaderProps {
 
 export const Loader: React.FC<LoaderProps> = ({ onComplete, cmsData }) => {
   const brandTag = cmsData?.loaderBrandTag || '◆ MAGIC GLASS'
-  const brandTitle = cmsData?.loaderBrandTitle || "It's not just glass It's"
+  const brandTitle = cmsData?.loaderBrandTitle || "It's not just glass\nIt's"
   const logoSrc = cmsData?.logo || '/images/logo.png'
   const statusText = cmsData?.loaderStatusText || 'INITIALIZING EXPERIENCE'
   const estYear = cmsData?.loaderEstYear || 'EST. 2006'
@@ -168,7 +168,19 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete, cmsData }) => {
 
         {/* Center Kinetic Editorial Title & Prominent Brand Logo */}
         <div ref={titleRef} className={styles.titleBox}>
-          {brandTitle && <span className={styles.brandKicker}>{brandTitle}</span>}
+          {brandTitle && (
+            <span className={styles.brandKicker}>
+              {brandTitle
+                .replace(/^(it's not just glass)\s+(it's)$/i, '$1\n$2')
+                .split('\n')
+                .map((line, i, arr) => (
+                  <React.Fragment key={i}>
+                    {line}
+                    {i < arr.length - 1 && <br />}
+                  </React.Fragment>
+                ))}
+            </span>
+          )}
           <div ref={logoWrapperRef} className={styles.centerLogoWrapper}>
             <Image
               src="/images/logo.png"
