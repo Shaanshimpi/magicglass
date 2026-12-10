@@ -119,6 +119,11 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
       <head>
         <link rel="preconnect" href="https://media.magicglass.co.in" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://media.magicglass.co.in" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(sessionStorage.getItem('magicglass_loader_shown')==='true'){document.documentElement.classList.add('loader-complete');}}catch(e){}})();`,
+          }}
+        />
       </head>
       <body>
         <SmoothScroll>
