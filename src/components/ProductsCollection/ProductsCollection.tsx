@@ -48,15 +48,14 @@ export const ProductsCollection: React.FC<ProductsCollectionProps> = ({ cmsData 
     gsap.registerPlugin(ScrollTrigger)
 
     const ctx = gsap.context(() => {
-      // 1. Hero Text Entrance (On Mount)
+      // 1. Hero Text Entrance (On Mount, keeping opacity: 1 for immediate FCP/LCP)
       if (heroRef.current) {
         gsap.from(heroRef.current.children, {
-          y: 35,
-          opacity: 0,
-          duration: 1.1,
-          stagger: 0.15,
+          y: 16,
+          duration: 0.65,
+          stagger: 0.08,
           ease: 'power3.out',
-          delay: 0.1,
+          clearProps: 'transform',
         })
       }
 
@@ -213,8 +212,8 @@ export const ProductsCollection: React.FC<ProductsCollectionProps> = ({ cmsData 
                       alt={item.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
-                      priority
-                      unoptimized={Boolean(item.image?.startsWith('http'))}
+                      priority={idx < 3}
+                      unoptimized={Boolean(item.image?.endsWith('.svg') || item.image?.startsWith('http://'))}
                     />
                   </div>
 
@@ -306,7 +305,7 @@ export const ProductsCollection: React.FC<ProductsCollectionProps> = ({ cmsData 
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
                       loading="lazy"
-                      unoptimized={Boolean(product.image?.startsWith('http'))}
+                      unoptimized={Boolean(product.image?.endsWith('.svg') || product.image?.startsWith('http://'))}
                     />
                   </div>
 

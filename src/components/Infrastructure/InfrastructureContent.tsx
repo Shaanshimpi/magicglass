@@ -75,8 +75,8 @@ export const FacilityGridCard: React.FC<CardProps> = ({ item, isTapped, onToggle
                   fill
                   sizes="(max-width: 900px) 100vw, 50vw"
                   style={{ objectPosition: item.objectPosition || 'center center' }}
-                  unoptimized={imgSrc.startsWith('http')}
-                  priority={idx === 0}
+                  loading="lazy"
+                  unoptimized={imgSrc.endsWith('.svg') || imgSrc.startsWith('http://')}
                 />
               </div>
             ))}

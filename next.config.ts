@@ -7,9 +7,18 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  compress: true,
+  poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: ['react-icons', 'gsap'],
+  },
   images: {
-    unoptimized: true,
+    formats: ['image/avif', 'image/webp'],
     qualities: [75, 85, 90],
+    minimumCacheTTL: 31536000,
+    dangerouslyAllowSVG: true,
+    contentDispositionType: 'attachment',
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       {
         protocol: 'https',
@@ -30,14 +39,6 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'a.storyblok.com',
-      },
-    ],
-    localPatterns: [
-      {
-        pathname: '/api/media/file/**',
-      },
-      {
-        pathname: '/images/**',
       },
     ],
   },

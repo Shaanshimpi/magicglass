@@ -34,7 +34,7 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
   priority = false,
   stylesObj,
 }) => {
-  const isRemoteImage = item.image.startsWith('http')
+  const skipOptimize = item.image.endsWith('.svg') || item.image.startsWith('http://')
 
   return (
     <div ref={cardRef} className={`${stylesObj.collectionCard || ''} ${cardClassName}`}>
@@ -45,7 +45,7 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
           fill
           sizes={sizes}
           priority={priority}
-          unoptimized={isRemoteImage}
+          unoptimized={skipOptimize}
         />
         <div className={stylesObj.cardOverlay} />
         <h3 className={stylesObj.cardMainTitle}>{item.title}</h3>

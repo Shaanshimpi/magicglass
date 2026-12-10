@@ -257,7 +257,7 @@ export async function POST(req: Request) {
     const uploadedItems: MediaItemDto[] = []
 
     for (const file of allUploads) {
-      const buffer = Buffer.from(await file.arrayBuffer())
+      const rawBuffer = Buffer.from(await file.arrayBuffer())
       const safeName = file.name
         .toLowerCase()
         .replace(/[^a-z0-9._-]/g, '-')
@@ -265,8 +265,9 @@ export async function POST(req: Request) {
 
       const ext = path.extname(safeName)
       const baseName = path.basename(safeName, ext)
-      const uniqueFilename = `${baseName}-${Date.now()}${ext}`
-      const mimeType =
+      let buffer: Buffer = rawBuffer
+      let targetExt = ext
+      let mimeType =
         file.type ||
         (ext === '.png'
           ? 'image/png'
@@ -276,23 +277,39 @@ export async function POST(req: Request) {
           ? 'image/svg+xml'
           : 'image/jpeg')
 
-      // 1. Calculate natural image dimensions via Sharp
+      // 1. Optimize raster uploads (resize oversized assets >1920px & transcode to WebP when smaller)
       let width = 0
       let height = 0
       let format = ext.replace('.', '').toUpperCase()
+      const isConvertibleRaster = /\.(png|jpe?g|webp)$/i.test(ext)
+
       try {
+        if (isConvertibleRaster) {
+          const optimizedBuffer = await sharp(rawBuffer)
+            .rotate()
+            .resize({ width: 1920, withoutEnlargement: true })
+            .webp({ quality: 84, effort: 4 })
+            .toBuffer()
+
+          if (optimizedBuffer.length > 0 && optimizedBuffer.length < rawBuffer.length) {
+            buffer = optimizedBuffer
+            targetExt = '.webp'
+            mimeType = 'image/webp'
+          }
+        }
         const meta = await sharp(buffer).metadata()
         width = meta.width || 0
         height = meta.height || 0
         if (meta.format) format = meta.format.toUpperCase()
       } catch {}
 
+      const uniqueFilename = `${baseName}-${Date.now()}${targetExt}`
       const aspect = height > 0 ? (width / height).toFixed(2) + ':1' : '1:1'
       const cleanName = baseName
         .replace(/[-_]+/g, ' ')
         .replace(/\b\w/g, (c) => c.toUpperCase())
 
-      // 2. Direct upload to Cloudflare R2
+      // 2. Direct upload to Cloudflare R2 with long-lived immutable cache header
       const r2Key = uniqueFilename
       await r2Client.send(
         new PutObjectCommand({
@@ -300,6 +317,7 @@ export async function POST(req: Request) {
           Key: r2Key,
           Body: buffer,
           ContentType: mimeType,
+          CacheControl: 'public, max-age=31536000, immutable',
         })
       )
       const publicUrl = `${R2_PUBLIC_BASE}/${r2Key}`

@@ -1,9 +1,13 @@
 import type { GlobalConfig } from 'payload'
+import { createGlobalRevalidateHook } from '../lib/cacheInvalidation'
 
 export const HeaderGlobal: GlobalConfig = {
   slug: 'header',
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [createGlobalRevalidateHook('header')],
   },
   fields: [
     {

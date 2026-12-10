@@ -1,9 +1,13 @@
 import type { GlobalConfig } from 'payload'
+import { createGlobalRevalidateHook } from '../lib/cacheInvalidation'
 
 export const FooterGlobal: GlobalConfig = {
   slug: 'footer',
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [createGlobalRevalidateHook('footer')],
   },
   fields: [
     { name: 'logo', type: 'upload', relationTo: 'media' },

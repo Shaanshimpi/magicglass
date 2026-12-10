@@ -2,8 +2,7 @@ import React from 'react'
 import { AboutContent } from '@/components/About/AboutContent'
 import { getAboutPageCmsData } from '@/lib/cms'
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+export const revalidate = 3600
 
 export const metadata = {
   title: 'About Us | Magic Glass',

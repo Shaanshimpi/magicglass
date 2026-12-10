@@ -2,7 +2,6 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { Hero } from '@/components/Hero/Hero'
 import { Heritage } from '@/components/Heritage/Heritage'
-import { ProductSystems } from '@/components/ProductSystems/ProductSystems'
 import { GlassApplications } from '@/components/GlassApplications/GlassApplications'
 import { Craftsmanship } from '@/components/Craftsmanship/Craftsmanship'
 import { TrustBanner } from '@/components/TrustBanner/TrustBanner'
@@ -10,8 +9,7 @@ import { Testimonials } from '@/components/Testimonials/Testimonials'
 import { CategorySwitcher } from '@/components/CategorySwitcher/CategorySwitcher'
 import { getHomePageCmsData } from '@/lib/cms'
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Magic Glass — Architectural Glass Engineering & Processing Pune',

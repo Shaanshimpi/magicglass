@@ -4,7 +4,7 @@ import React, { useRef, useEffect } from 'react'
 import Link from 'next/link'
 import styles from './PdpDiscoverSlider.module.css'
 import { PdpScrubbedImage } from './PdpScrubbedImage'
-import { resolveProjectInfo, PdpLinkedProject } from './pdpProjectsRegistry'
+import type { PdpLinkedProject } from './pdpProjectsRegistry'
 import { FiArrowUpRight } from 'react-icons/fi'
 
 interface PdpDiscoverSliderProps {
@@ -12,12 +12,64 @@ interface PdpDiscoverSliderProps {
   title?: string
 }
 
-const DEFAULT_DISCOVER_IMAGES = [
-  '/images/projects/balmoral-by-riverside.jpg',
-  '/images/projects/the-ark.jpg',
-  '/images/projects/verde.jpg',
-  '/images/projects/ganga-platino.jpg',
+const DEFAULT_DISCOVER_IMAGES: PdpLinkedProject[] = [
+  {
+    slug: 'balmoral-by-riverside',
+    title: 'Balmoral by Riverside',
+    developer: 'Kasturi Builder',
+    location: 'Baner, Pune',
+    category: 'Residential',
+    src: '/images/projects/balmoral-by-riverside.jpg',
+  },
+  {
+    slug: 'the-ark',
+    title: 'The Ark',
+    developer: 'Tribeca Developers',
+    location: 'NIBM, Pune',
+    category: 'Residential',
+    src: '/images/projects/the-ark.jpg',
+  },
+  {
+    slug: 'verde',
+    title: 'Verde Luxury Residence',
+    developer: 'ABIL Group',
+    location: 'Vimanagar, Pune',
+    category: 'Residential',
+    src: '/images/projects/verde.jpg',
+  },
+  {
+    slug: 'ganga-platino',
+    title: 'Ganga Platino',
+    developer: 'Goel Ganga Developments',
+    location: 'Kharadi, Pune',
+    category: 'Residential',
+    src: '/images/projects/ganga-platino.jpg',
+  },
 ]
+
+function normalizeSliderProject(raw: any): PdpLinkedProject {
+  if (raw && typeof raw === 'object' && raw.src && raw.title) {
+    return raw as PdpLinkedProject
+  }
+  const src =
+    typeof raw === 'string'
+      ? raw
+      : raw?.src || raw?.imageUrl || raw?.image?.url || '/images/projects/balmoral-by-riverside.jpg'
+  const filename = src.split('/').pop()?.split('.')[0] || 'project'
+  const title =
+    raw?.title ||
+    filename
+      .replace(/[-_]+/g, ' ')
+      .replace(/\b\w/g, (c: string) => c.toUpperCase())
+  return {
+    slug: raw?.slug || filename.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    title,
+    developer: raw?.developer,
+    location: raw?.location,
+    category: raw?.category || 'Featured Project',
+    src,
+  }
+}
 
 export const PdpDiscoverSlider: React.FC<PdpDiscoverSliderProps> = ({
   images,
@@ -27,11 +79,15 @@ export const PdpDiscoverSlider: React.FC<PdpDiscoverSliderProps> = ({
   const currentIndexRef = useRef(0)
   const isProgrammaticScroll = useRef(false)
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const scrollRafRef = useRef<number | null>(null)
 
   useEffect(() => {
     return () => {
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current)
+      }
+      if (scrollRafRef.current) {
+        cancelAnimationFrame(scrollRafRef.current)
       }
     }
   }, [])
@@ -42,24 +98,27 @@ export const PdpDiscoverSlider: React.FC<PdpDiscoverSliderProps> = ({
       : DEFAULT_DISCOVER_IMAGES
 
   const handleTrackScroll = () => {
-    if (isProgrammaticScroll.current) return
-    if (!trackRef.current) return
-    const track = trackRef.current
-    const cards = Array.from(track.children) as HTMLElement[]
-    if (cards.length === 0) return
+    if (isProgrammaticScroll.current || !trackRef.current) return
+    if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current)
+    scrollRafRef.current = requestAnimationFrame(() => {
+      const track = trackRef.current
+      if (!track) return
+      const cards = Array.from(track.children) as HTMLElement[]
+      if (cards.length === 0) return
 
-    const trackLeft = track.getBoundingClientRect().left
-    let closestIndex = 0
-    let minDiff = Infinity
+      const scrollLeft = track.scrollLeft + track.offsetLeft
+      let closestIndex = 0
+      let minDiff = Infinity
 
-    cards.forEach((card, idx) => {
-      const diff = Math.abs(card.getBoundingClientRect().left - trackLeft)
-      if (diff < minDiff) {
-        minDiff = diff
-        closestIndex = idx
+      for (let i = 0; i < cards.length; i++) {
+        const diff = Math.abs(cards[i].offsetLeft - scrollLeft)
+        if (diff < minDiff) {
+          minDiff = diff
+          closestIndex = i
+        }
       }
+      currentIndexRef.current = closestIndex
     })
-    currentIndexRef.current = closestIndex
   }
 
   const handleScroll = (direction: 'left' | 'right') => {
@@ -135,7 +194,7 @@ export const PdpDiscoverSlider: React.FC<PdpDiscoverSliderProps> = ({
         onScroll={handleTrackScroll}
       >
         {activeImages.map((rawItem, index) => {
-          const project = resolveProjectInfo(rawItem)
+          const project = normalizeSliderProject(rawItem)
           const projectHref = project.slug ? `/projects#${project.slug}` : '/projects'
           return (
             <div key={index} className={styles.slideCard}>

@@ -139,7 +139,7 @@ export const GlassApplications: React.FC<GlassApplicationsProps> = ({ cmsData })
           {cards.map((item, index) => {
             const cardId = item.id || `card-${index}`
             const isActive = activeCardId === cardId
-            const isRemote = item.image.startsWith('http')
+            const skipOptimize = item.image.endsWith('.svg') || item.image.startsWith('http://')
             const paddedIndex = String(index + 1).padStart(2, '0')
 
             return (
@@ -155,8 +155,7 @@ export const GlassApplications: React.FC<GlassApplicationsProps> = ({ cmsData })
                     alt={item.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 420px"
-                    priority={index < 2}
-                    unoptimized={isRemote}
+                    unoptimized={skipOptimize}
                     className={styles.cardImage}
                   />
                   <div className={styles.imageOverlay} />

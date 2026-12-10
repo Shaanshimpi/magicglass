@@ -2,8 +2,7 @@ import React from 'react'
 import { IndustrySolutionContent } from '@/components/IndustrySolution/IndustrySolutionContent'
 import { getIndustrySolutionCmsData } from '@/lib/cms'
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+export const revalidate = 3600
 
 export const metadata = {
   title: 'Industry Solutions | Magic Glass',

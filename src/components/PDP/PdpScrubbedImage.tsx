@@ -48,27 +48,22 @@ export const PdpScrubbedImage: React.FC<PdpScrubbedImageProps> = ({
     if (!containerRef.current) return
 
     const ctx = gsap.context(() => {
-      // Single clean GSAP animation:
-      // - onEnter (scrolling down): scrub scale from 0.82 -> 1.0 until top reaches screen center (top 50%)
-      // - onLeave (scrolling past center/top): stays at 1.0 (no exit scale down!)
-      // - onLeaveBack (scrolling up past screen bottom): scrub scale from 1.0 back -> 0.82
+      // Pure GPU-composited transform + opacity scrub (no expensive filter: blur repaints)
       gsap.fromTo(
         containerRef.current,
         {
-          scale: 0.82,
-          opacity: 0.4,
-          filter: 'blur(3px)',
+          scale: 0.9,
+          opacity: 0.55,
         },
         {
           scale: 1.0,
           opacity: 1.0,
-          filter: 'blur(0px)',
           ease: 'none',
           scrollTrigger: {
             trigger: containerRef.current,
-            start: 'top bottom', // top of image enters screen bottom
-            end: 'top 50%',     // completes scaling when top reaches screen center
-            scrub: 0.8,
+            start: 'top bottom',
+            end: 'top 50%',
+            scrub: 0.6,
           },
         }
       )
@@ -101,9 +96,10 @@ export const PdpScrubbedImage: React.FC<PdpScrubbedImageProps> = ({
         fill
         className={styles.scrubbedImage}
         sizes="(max-width: 768px) 100vw, 600px"
+        quality={75}
         loading="lazy"
         onError={handleError}
-        unoptimized={imgSrc.startsWith('http://')}
+        unoptimized={imgSrc.endsWith('.svg') || imgSrc.startsWith('http://')}
       />
     </div>
   )

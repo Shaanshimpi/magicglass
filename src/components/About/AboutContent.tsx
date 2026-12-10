@@ -103,11 +103,13 @@ export const AboutContent: React.FC<AboutContentProps> = ({ cmsData, onOpenQuote
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (heroRef.current) {
-        gsap.fromTo(
-          heroRef.current.children,
-          { opacity: 0, y: 35 },
-          { opacity: 1, y: 0, stagger: 0.15, duration: 0.9, ease: 'power3.out' }
-        )
+        gsap.from(heroRef.current.children, {
+          y: 18,
+          stagger: 0.08,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        })
       }
     })
     return () => ctx.revert()

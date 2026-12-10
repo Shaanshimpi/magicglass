@@ -81,7 +81,7 @@ export const ProjectsHero: React.FC<ProjectsHeroProps> = ({
           fill
           priority
           sizes="100vw"
-          quality={90}
+          quality={85}
           style={{ objectFit: 'cover' }}
           onError={() => handleHeroImageError(activeProject.id)}
         />

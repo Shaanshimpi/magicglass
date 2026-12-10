@@ -157,7 +157,7 @@ export const PdpGeneralInfo: React.FC<PdpGeneralInfoProps> = ({
                           width={24}
                           height={24}
                           className={styles.specIconImg}
-                          unoptimized={spec.icon.startsWith('http')}
+                          unoptimized={spec.icon.endsWith('.svg') || spec.icon.startsWith('http://')}
                         />
                       ) : (
                         <div className={styles.specIconFallback} />

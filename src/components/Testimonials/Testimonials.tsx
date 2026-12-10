@@ -1,9 +1,7 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './Testimonials.module.css'
 
 interface Testimonial {
@@ -106,8 +104,6 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
 export const Testimonials: React.FC<TestimonialsProps> = ({ cmsData }) => {
   const testimonials = cmsData?.length ? cmsData : DEFAULT_TESTIMONIALS
   const [currentIndex, setCurrentIndex] = useState(0)
-  const sectionRef = useRef<HTMLElement>(null)
-  const slideContentRef = useRef<HTMLDivElement>(null)
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length)
@@ -117,25 +113,12 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ cmsData }) => {
     setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length)
   }
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (slideContentRef.current) {
-        gsap.fromTo(
-          slideContentRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }
-        )
-      }
-    })
-    return () => ctx.revert()
-  }, [currentIndex])
-
   const currentItem = testimonials[currentIndex]
   // Support both 'avatar' (CMS field) and 'image' (legacy)
   const portraitSrc = currentItem.avatar || currentItem.image || '/images/hero-bg.jpg'
 
   return (
-    <section ref={sectionRef} className={styles.testimonialsSection}>
+    <section className={styles.testimonialsSection}>
       <div className={styles.container}>
         <div className={styles.topHeader}>
           <div className={styles.eyebrow}>◆ CLIENT TESTIMONIALS</div>
@@ -150,13 +133,15 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ cmsData }) => {
           </div>
         </div>
 
-        <div ref={slideContentRef} className={styles.slideGrid}>
+        <div key={currentItem.id || currentIndex} className={styles.slideGrid}>
           <div className={styles.portraitWrapper}>
             <Image
               src={portraitSrc}
               alt={currentItem.author}
               fill
               sizes="180px"
+              quality={75}
+              loading="lazy"
               className={styles.portraitImage}
             />
           </div>

@@ -2,6 +2,8 @@
   padding: 10rem 2rem;
   background-color: var(--color-black);
   color: var(--color-taupe);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
 }
 
 .container {

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import { revalidatePath } from 'next/cache'
+import { getInvalidationTargetsForSlug, invalidateCmsCache } from '@/lib/cache'
 
 const UPLOAD_REL_KEYS = new Set([
   'image',
@@ -250,26 +250,12 @@ export async function POST(req: Request) {
       }
     }
 
+    const updatedItemSlug = resultRecord?.slug || (typeof resolvedItemSlug === 'string' ? resolvedItemSlug : undefined)
+    const { tags, paths } = getInvalidationTargetsForSlug(resolvedSlug, updatedItemSlug)
     if (pathToRevalidate) {
-      try {
-        revalidatePath(pathToRevalidate)
-      } catch (err) {
-        console.warn('Revalidation warning:', err)
-      }
+      paths.push(pathToRevalidate)
     }
-
-    if (resolvedType === 'collection' && resolvedSlug === 'projects') {
-      try {
-        revalidatePath('/projects')
-        revalidatePath('/projects/[slug]', 'page')
-        const updatedSlug = resultRecord?.slug || resolvedItemSlug
-        if (updatedSlug) {
-          revalidatePath(`/projects/${updatedSlug}`)
-        }
-      } catch (err) {
-        console.warn('Project detail revalidation warning:', err)
-      }
-    }
+    await invalidateCmsCache(tags, paths)
 
     return NextResponse.json({ success: true, data: resultRecord })
   } catch (error: any) {

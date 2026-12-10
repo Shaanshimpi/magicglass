@@ -1,12 +1,17 @@
 'use client'
 
 import React, { useState, useEffect, useCallback, createContext, useContext } from 'react'
+import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import { Header } from '@/components/Header/Header'
 import { Footer } from '@/components/Footer/Footer'
-import { QuoteDrawer } from '@/components/QuoteDrawer/QuoteDrawer'
 import { FloatingQuoteButton } from '@/components/FloatingQuoteButton/FloatingQuoteButton'
-import { Loader } from '@/components/Loader/Loader'
+import { LivePreviewListener } from '@/components/LivePreviewListener'
+
+const QuoteDrawer = dynamic(
+  () => import('@/components/QuoteDrawer/QuoteDrawer').then((mod) => mod.QuoteDrawer),
+  { ssr: false }
+)
 
 interface LayoutContextType {
   isQuoteOpen: boolean
@@ -41,9 +46,10 @@ export const ClientLayoutShell: React.FC<ClientLayoutShellProps> = ({
 }) => {
   const pathname = usePathname()
   const [isQuoteOpen, setIsQuoteOpen] = useState(false)
-  const [isLoaded, setIsLoaded] = useState(false)
+  const [hasMountedQuote, setHasMountedQuote] = useState(false)
 
   const openQuoteDrawer = useCallback(() => {
+    setHasMountedQuote(true)
     setIsQuoteOpen(true)
   }, [])
 
@@ -51,69 +57,13 @@ export const ClientLayoutShell: React.FC<ClientLayoutShellProps> = ({
     setIsQuoteOpen(false)
   }, [])
 
-  const handleLoaderComplete = useCallback(() => {
-    try {
-      sessionStorage.setItem('magicglass_loader_shown', 'true')
-    } catch (e) {}
-    if (typeof document !== 'undefined') {
-      document.documentElement.classList.add('loader-complete')
-    }
-    setIsLoaded(true)
-  }, [])
+  const handleLoaderComplete = useCallback(() => {}, [])
 
-  // Manual scroll restoration on mount & check if loader was already shown in this session
   useEffect(() => {
     if (typeof window !== 'undefined') {
       window.history.scrollRestoration = 'manual'
-      try {
-        if (sessionStorage.getItem('magicglass_loader_shown') === 'true') {
-          setIsLoaded(true)
-          document.documentElement.classList.add('loader-complete')
-        }
-      } catch (e) {}
     }
   }, [])
-
-  // Lock scroll while loader is active, and ensure page starts at scroll 0
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem('magicglass_loader_shown') === 'true') {
-        return
-      }
-    } catch (e) {}
-
-    const lenis = typeof window !== 'undefined' ? (window as any).__lenis : null
-
-    if (!isLoaded) {
-      document.body.style.overflow = 'hidden'
-      document.documentElement.style.overflow = 'hidden'
-      window.scrollTo(0, 0)
-      if (lenis) {
-        lenis.scrollTo(0, { immediate: true })
-        lenis.stop()
-      }
-    } else {
-      document.body.style.overflow = ''
-      document.documentElement.style.overflow = ''
-      if (!window.location.hash) {
-        window.scrollTo(0, 0)
-      }
-      if (lenis) {
-        if (!window.location.hash) {
-          lenis.scrollTo(0, { immediate: true })
-        }
-        lenis.start()
-      }
-    }
-
-    return () => {
-      document.body.style.overflow = ''
-      document.documentElement.style.overflow = ''
-      if (lenis) {
-        lenis.start()
-      }
-    }
-  }, [isLoaded])
 
   // Preserve custom standalone layout for dashboard, mock-dashboard, color-options, hero demos, staff-login, or admin routes
   const isSpecialRoute =
@@ -138,7 +88,9 @@ export const ClientLayoutShell: React.FC<ClientLayoutShellProps> = ({
         }}
       >
         {children}
-        <QuoteDrawer isOpen={isQuoteOpen} onClose={closeQuoteDrawer} cmsData={quoteDrawerCmsData} />
+        {hasMountedQuote && (
+          <QuoteDrawer isOpen={isQuoteOpen} onClose={closeQuoteDrawer} cmsData={quoteDrawerCmsData} />
+        )}
       </LayoutContext.Provider>
     )
   }
@@ -149,14 +101,16 @@ export const ClientLayoutShell: React.FC<ClientLayoutShellProps> = ({
         isQuoteOpen,
         openQuoteDrawer,
         closeQuoteDrawer,
-        isLoaded,
+        isLoaded: true,
         setLoaded: handleLoaderComplete,
       }}
     >
-      {!isLoaded && <Loader onComplete={handleLoaderComplete} cmsData={headerCmsData} />}
-      <Header onOpenQuoteDrawer={openQuoteDrawer} isLoaded={isLoaded} cmsData={headerCmsData} />
+      <LivePreviewListener />
+      <Header onOpenQuoteDrawer={openQuoteDrawer} isLoaded={true} cmsData={headerCmsData} />
       <main>{children}</main>
-      <QuoteDrawer isOpen={isQuoteOpen} onClose={closeQuoteDrawer} cmsData={quoteDrawerCmsData} />
+      {hasMountedQuote && (
+        <QuoteDrawer isOpen={isQuoteOpen} onClose={closeQuoteDrawer} cmsData={quoteDrawerCmsData} />
+      )}
       <Footer cmsData={footerCmsData} />
       {!isQuoteOpen && <FloatingQuoteButton onOpenQuoteDrawer={openQuoteDrawer} />}
     </LayoutContext.Provider>

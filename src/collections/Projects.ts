@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { createCollectionRevalidateHooks } from '../lib/cacheInvalidation'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -8,6 +9,7 @@ export const Projects: CollectionConfig = {
   access: {
     read: () => true,
   },
+  hooks: createCollectionRevalidateHooks('projects'),
   fields: [
     {
       name: 'slug',

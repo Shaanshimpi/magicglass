@@ -12,23 +12,15 @@
   padding: 0.45rem 1.5rem;
   border-radius: 9999px;
   background: rgba(15, 23, 42, 0.94);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   transition: border-color 0.25s ease-out, background-color 0.25s ease-out;
-  will-change: transform, opacity, background-color, border-color, box-shadow;
 }
 
 .headerContainer:hover {
   border-color: rgba(255, 255, 255, 0.3);
-}
-
-:global(html.loader-complete) .logoLink,
-:global(html.loader-complete) .desktopNav,
-:global(html.loader-complete) .headerActions {
-  opacity: 1 !important;
-  transform: none !important;
 }
 
 /* Glassmorphism Logo Pod for Crisp Visibility */
@@ -39,14 +31,11 @@
   text-decoration: none;
   padding: 0.25rem 0.75rem;
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
   transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-  opacity: 0;
-  will-change: transform, opacity;
+  opacity: 1;
 }
 
 .logoLink:hover {
@@ -66,9 +55,7 @@
 .desktopNav {
   display: flex;
   align-items: center;
-  opacity: 0;
-  transform: translateX(20px);
-  will-change: transform, opacity;
+  opacity: 1;
 }
 
 .navLinks {
@@ -100,9 +87,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  opacity: 0;
-  transform: translateX(20px);
-  will-change: transform, opacity;
+  opacity: 1;
 }
 
 .mobileMenuBtn {
@@ -144,14 +129,20 @@
   inset: 0;
   z-index: 300;
   background: var(--color-glass-bg);
-  backdrop-filter: blur(36px);
-  -webkit-backdrop-filter: blur(36px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   opacity: 0;
   pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 3rem;
+  transition: opacity 0.3s ease;
+}
+
+.menuOverlayOpen {
+  opacity: 1;
+  pointer-events: all;
 }
 
 .closeOverlayBtn {

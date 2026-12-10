@@ -73,8 +73,8 @@ const IndustryGridCard: React.FC<CardProps> = ({ item, isTapped, onToggleTap }) 
                   alt={`${item.title} - ${idx + 1}`}
                   fill
                   sizes="(max-width: 900px) 100vw, 50vw"
-                  unoptimized={imgSrc.startsWith('http')}
-                  priority={idx === 0}
+                  loading="lazy"
+                  unoptimized={imgSrc.endsWith('.svg') || imgSrc.startsWith('http://')}
                 />
               </div>
             ))}

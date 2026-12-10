@@ -95,7 +95,8 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                   alt={project.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  quality={85}
+                  quality={75}
+                  loading="lazy"
                   className={styles.cardImage}
                   onError={() => handleImageError(project.id)}
                 />

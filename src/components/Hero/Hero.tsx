@@ -31,15 +31,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteDrawer, cmsData }) => {
     gsap.registerPlugin(ScrollTrigger)
 
     const ctx = gsap.context(() => {
-      // Entrance Animation
+      // Subtle GPU-composited entrance without hiding LCP text (opacity remains 1)
       if (contentRef.current) {
         gsap.from(contentRef.current.children, {
-          y: 40,
-          opacity: 0,
-          duration: 1.2,
-          stagger: 0.18,
+          y: 18,
+          duration: 0.7,
+          stagger: 0.08,
           ease: 'power3.out',
-          delay: 0.2,
+          clearProps: 'transform',
         })
       }
 
@@ -69,6 +68,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteDrawer, cmsData }) => {
           alt="Architectural Glass Processing Factory"
           fill
           priority
+          quality={85}
           sizes="100vw"
           className={styles.heroImage}
         />

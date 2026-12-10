@@ -4,6 +4,8 @@
   color: var(--color-taupe);
   position: relative;
   border-top: 1px solid rgba(212, 206, 198, 0.06);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 .container {

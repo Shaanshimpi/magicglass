@@ -1,9 +1,13 @@
 import type { GlobalConfig } from 'payload'
+import { createGlobalRevalidateHook } from '../lib/cacheInvalidation'
 
 export const InfrastructurePageGlobal: GlobalConfig = {
   slug: 'infrastructure-page',
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [createGlobalRevalidateHook('infrastructure-page')],
   },
   fields: [
     {

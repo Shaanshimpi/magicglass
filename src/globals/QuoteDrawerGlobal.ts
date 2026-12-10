@@ -1,9 +1,13 @@
 import type { GlobalConfig } from 'payload'
+import { createGlobalRevalidateHook } from '../lib/cacheInvalidation'
 
 export const QuoteDrawerGlobal: GlobalConfig = {
   slug: 'quote-drawer',
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [createGlobalRevalidateHook('quote-drawer')],
   },
   fields: [
     {

@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import gsap from 'gsap'
 import styles from './Header.module.css'
 
 interface HeaderProps {
@@ -19,67 +18,17 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({
-  onOpenQuoteDrawer,
-  isLoaded = true,
   onNavigatePreview,
   cmsData,
 }) => {
   const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const headerRef = useRef<HTMLHeadingElement>(null)
-  const logoLinkRef = useRef<HTMLAnchorElement>(null)
-  const navRef = useRef<HTMLElement>(null)
-  const actionsRef = useRef<HTMLDivElement>(null)
   const menuOverlayRef = useRef<HTMLDivElement>(null)
-  const menuLinksRef = useRef<HTMLUListElement>(null)
 
   // Automatically close mobile menu whenever route changes
   useEffect(() => {
     setIsMenuOpen(false)
   }, [pathname])
-
-  useEffect(() => {
-    if (headerRef.current && logoLinkRef.current && navRef.current && actionsRef.current) {
-      if (isLoaded) {
-        gsap.to(headerRef.current, {
-          backgroundColor: 'rgba(15, 23, 42, 0.94)',
-          borderColor: 'rgba(255, 255, 255, 0.15)',
-          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.25)',
-          duration: 0.4,
-          ease: 'power2.out',
-        })
-        gsap.to([logoLinkRef.current, navRef.current, actionsRef.current], {
-          opacity: 1,
-          x: 0,
-          duration: 0.4,
-          ease: 'power2.out',
-        })
-      }
-    }
-  }, [isLoaded])
-
-  useEffect(() => {
-    if (isMenuOpen && menuOverlayRef.current && menuLinksRef.current) {
-      gsap.to(menuOverlayRef.current, {
-        opacity: 1,
-        pointerEvents: 'all',
-        duration: 0.4,
-        ease: 'power2.out',
-      })
-      gsap.fromTo(
-        menuLinksRef.current.children,
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.1, duration: 0.5, ease: 'power3.out', delay: 0.1 }
-      )
-    } else if (menuOverlayRef.current) {
-      gsap.to(menuOverlayRef.current, {
-        opacity: 0,
-        pointerEvents: 'none',
-        duration: 0.3,
-        ease: 'power2.in',
-      })
-    }
-  }, [isMenuOpen])
 
   const handleCloseMenu = () => {
     setIsMenuOpen(false)
@@ -120,9 +69,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header ref={headerRef} className={styles.headerContainer}>
+      <header className={styles.headerContainer}>
         <Link
-          ref={logoLinkRef}
           href="/"
           className={styles.logoLink}
           onClick={(e) => handleNavClick(e, 'home')}
@@ -137,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({
           />
         </Link>
 
-        <nav ref={navRef} className={styles.desktopNav}>
+        <nav className={styles.desktopNav}>
           <ul className={styles.navLinks}>
             {navItems.map((item, idx) => (
               <li key={idx}>
@@ -153,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({
           </ul>
         </nav>
 
-        <div ref={actionsRef} className={styles.headerActions}>
+        <div className={styles.headerActions}>
           <button
             type="button"
             className={styles.mobileMenuBtn}
@@ -170,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       <div
         ref={menuOverlayRef}
-        className={styles.menuOverlay}
+        className={`${styles.menuOverlay} ${isMenuOpen ? styles.menuOverlayOpen : ''}`}
         onClick={(e) => {
           if (e.target === menuOverlayRef.current) handleCloseMenu()
         }}
@@ -185,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         <div className={styles.menuContent}>
-          <ul ref={menuLinksRef} className={styles.menuList}>
+          <ul className={styles.menuList}>
             {navItems.map((item, idx) => (
               <li key={idx}>
                 <Link

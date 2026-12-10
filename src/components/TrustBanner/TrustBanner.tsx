@@ -54,8 +54,10 @@ export const TrustBanner: React.FC<TrustBannerProps> = ({ cmsData }) => {
               alt={partner.name}
               width={312}
               height={132}
+              sizes="(max-width: 768px) 228px, 300px"
+              quality={75}
               className={styles.partnerLogo}
-              unoptimized={logoSrc.startsWith('http')}
+              unoptimized={logoSrc.endsWith('.svg') || logoSrc.startsWith('http://')}
             />
           </div>
         ) : (

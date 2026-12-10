@@ -175,7 +175,6 @@
   overflow: hidden;
   box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.25);
   cursor: pointer;
-  will-change: transform;
 }
 
 .imageWrapper {
@@ -189,15 +188,13 @@
 
 .imageWrapper img {
   object-fit: cover;
-  transition: transform 0.8s var(--ease-fluid, cubic-bezier(0.16, 1, 0.3, 1)), filter 0.8s var(--ease-fluid, cubic-bezier(0.16, 1, 0.3, 1));
-  will-change: transform, filter;
+  transition: transform 0.7s var(--ease-fluid, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .collectionCard:hover img,
 .orderedCard:hover img,
 .cardActive img {
-  transform: scale(1.08);
-  filter: blur(8px);
+  transform: scale(1.06);
 }
 
 .cardOverlay {
@@ -631,14 +628,12 @@
 
 .carouselSlideItem img {
   object-fit: cover;
-  transition: transform 0.8s var(--ease-fluid, cubic-bezier(0.16, 1, 0.3, 1)), filter 0.8s var(--ease-fluid, cubic-bezier(0.16, 1, 0.3, 1));
-  will-change: transform, filter;
+  transition: transform 0.7s var(--ease-fluid, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .orderedCard:hover .carouselSlideItem img,
 .cardActive .carouselSlideItem img {
-  transform: scale(1.08);
-  filter: blur(8px);
+  transform: scale(1.06);
 }
 
 .carouselNavBelow {

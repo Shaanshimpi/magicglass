@@ -4,6 +4,11 @@ import { useEffect } from 'react'
 
 export const LivePreviewListener: React.FC = () => {
   useEffect(() => {
+    // Only listen for live CMS preview messages when embedded inside the Dashboard iframe
+    if (typeof window === 'undefined' || window.self === window.top) {
+      return
+    }
+
     const handleMessage = (event: MessageEvent) => {
       if (event.data?.type === 'MAGIC_GLASS_CMS_PREVIEW_UPDATE') {
         const { fieldPath, value } = event.data

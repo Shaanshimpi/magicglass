@@ -9,9 +9,20 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname()
 
+  const isSpecialRoute = Boolean(
+    pathname?.startsWith('/dashboard') ||
+      pathname?.startsWith('/mock-dashboard') ||
+      pathname?.startsWith('/color-options') ||
+      pathname?.startsWith('/demo-hero-options') ||
+      pathname?.startsWith('/hero-options') ||
+      pathname?.startsWith('/staff-login') ||
+      pathname?.startsWith('/login') ||
+      pathname?.startsWith('/admin')
+  )
+
   useEffect(() => {
     // Completely disable and destroy Lenis smooth scroll on dashboard or admin routes
-    if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/admin')) {
+    if (isSpecialRoute) {
       if (typeof window !== 'undefined' && (window as any).__lenis) {
         ;(window as any).__lenis.destroy()
         delete (window as any).__lenis
@@ -22,7 +33,7 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
     gsap.registerPlugin(ScrollTrigger)
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       prevent: (node) => {
@@ -52,21 +63,21 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
       gsap.ticker.remove(update)
       lenis.destroy()
     }
-  }, [pathname])
+  }, [isSpecialRoute])
 
   // Scroll to top and refresh ScrollTrigger on route navigation
   useEffect(() => {
-    if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/admin')) {
+    if (isSpecialRoute) {
       return
     }
-    if (typeof window !== 'undefined' && (window as any).__lenis) {
+    if (typeof window !== 'undefined' && (window as any).__lenis && !window.location.hash) {
       ;(window as any).__lenis.scrollTo(0, { immediate: true })
     }
-    const timer = setTimeout(() => {
+    const rafId = requestAnimationFrame(() => {
       ScrollTrigger.refresh()
-    }, 100)
-    return () => clearTimeout(timer)
-  }, [pathname])
+    })
+    return () => cancelAnimationFrame(rafId)
+  }, [pathname, isSpecialRoute])
 
   return <>{children}</>
 }

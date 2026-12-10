@@ -1,9 +1,13 @@
 import type { GlobalConfig } from 'payload'
+import { createGlobalRevalidateHook } from '../lib/cacheInvalidation'
 
 export const IndustrySolutionPageGlobal: GlobalConfig = {
   slug: 'industry-solution-page',
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [createGlobalRevalidateHook('industry-solution-page')],
   },
   fields: [
     {

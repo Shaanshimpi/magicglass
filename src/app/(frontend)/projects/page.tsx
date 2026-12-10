@@ -1,10 +1,9 @@
 import React from 'react'
-import { getProjectsPageCmsData, getHomePageCmsData } from '@/lib/cms'
+import { getProjectsPageCmsData, getTrustBannerCmsData } from '@/lib/cms'
 import { ProjectsClientContent } from '@/components/Projects/ProjectsClientContent'
 import { ProjectItem } from '@/types/projects.types'
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+export const revalidate = 3600
 
 export const metadata = {
   title: 'Architectural Projects Portfolio | Magic Glass',
@@ -13,16 +12,16 @@ export const metadata = {
 }
 
 export default async function ProjectsPage() {
-  const [projectsPageData, homeCmsData] = await Promise.all([
+  const [projectsPageData, trustBannerData] = await Promise.all([
     getProjectsPageCmsData(),
-    getHomePageCmsData(),
+    getTrustBannerCmsData(),
   ])
 
   return (
     <ProjectsClientContent
       initialProjects={projectsPageData.allProjects as ProjectItem[]}
       heroProjects={projectsPageData.heroProjects as ProjectItem[]}
-      trustBannerData={homeCmsData?.trustBanner}
+      trustBannerData={trustBannerData}
     />
   )
 }
