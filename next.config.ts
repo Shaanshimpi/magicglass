@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['react-icons', 'gsap'],
   },
   images: {
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 85, 90],
     minimumCacheTTL: 31536000,
