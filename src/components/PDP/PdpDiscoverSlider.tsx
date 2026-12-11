@@ -209,6 +209,7 @@ export const PdpDiscoverSlider: React.FC<PdpDiscoverSliderProps> = ({
                     alt={`${project.title} - Magic Glass Installation`}
                     width="100%"
                     height="100%"
+                    eager={index < 3}
                   />
                   {project.category && (
                     <div className={styles.imageOverlayBadge}>

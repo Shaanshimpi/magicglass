@@ -22,6 +22,7 @@ interface PdpScrubbedImageProps {
   className?: string
   fallbackSrc?: string
   showWatermark?: boolean
+  eager?: boolean
 }
 
 export const PdpScrubbedImage: React.FC<PdpScrubbedImageProps> = ({
@@ -34,6 +35,7 @@ export const PdpScrubbedImage: React.FC<PdpScrubbedImageProps> = ({
   className = '',
   fallbackSrc = DEFAULT_FALLBACK_IMG,
   showWatermark = true,
+  eager = false,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const [imgSrc, setImgSrc] = useState<string>(src || fallbackSrc)
@@ -97,7 +99,8 @@ export const PdpScrubbedImage: React.FC<PdpScrubbedImageProps> = ({
         className={styles.scrubbedImage}
         sizes="(max-width: 768px) 100vw, 600px"
         quality={75}
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
         onError={handleError}
         unoptimized={imgSrc.endsWith('.svg') || imgSrc.startsWith('http://')}
       />

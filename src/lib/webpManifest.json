@@ -1,0 +1,1310 @@
+{
+  "/images/about/anup-kodre.png": {
+    "full": "/images/about/anup-kodre.webp"
+  },
+  "/images/about/manik-kodre.png": {
+    "full": "/images/about/manik-kodre.webp"
+  },
+  "/images/about/nitish-kodre.png": {
+    "full": "/images/about/nitish-kodre.webp"
+  },
+  "/images/apps/glass-lifts.png": {
+    "full": "/images/apps/glass-lifts.webp"
+  },
+  "/images/apps/overhead-spaces.png": {
+    "full": "/images/apps/overhead-spaces.webp"
+  },
+  "/images/apps/partition.png": {
+    "full": "/images/apps/partition.webp"
+  },
+  "/images/apps/railings.png": {
+    "full": "/images/apps/railings.webp"
+  },
+  "/images/apps/roof.png": {
+    "full": "/images/apps/roof.webp"
+  },
+  "/images/apps/windows.png": {
+    "full": "/images/apps/windows.webp"
+  },
+  "/images/contact/banner-2.png": {
+    "full": "/images/contact/banner-2.webp",
+    "w800": "/images/contact/banner-2-w800.webp"
+  },
+  "/images/craft-ceramic.jpg": {
+    "full": "/images/craft-ceramic.webp",
+    "w800": "/images/craft-ceramic-w800.webp"
+  },
+  "/images/craft-dgu.jpg": {
+    "full": "/images/craft-dgu.webp",
+    "w800": "/images/craft-dgu-w800.webp"
+  },
+  "/images/craft-laminated.jpg": {
+    "full": "/images/craft-laminated.webp",
+    "w800": "/images/craft-laminated-w800.webp"
+  },
+  "/images/factory-cnc.jpg": {
+    "full": "/images/factory-cnc.webp",
+    "w800": "/images/factory-cnc-w800.webp"
+  },
+  "/images/hero-bg.jpg": {
+    "full": "/images/hero-bg.webp",
+    "w800": "/images/hero-bg-w800.webp"
+  },
+  "/images/industry/Architecture.jpg": {
+    "full": "/images/industry/Architecture.webp",
+    "w800": "/images/industry/Architecture-w800.webp"
+  },
+  "/images/industry/Automobile-industry.jpg": {
+    "full": "/images/industry/Automobile-industry.webp",
+    "w800": "/images/industry/Automobile-industry-w800.webp"
+  },
+  "/images/industry/Automobile.jpg": {
+    "full": "/images/industry/Automobile.webp",
+    "w800": "/images/industry/Automobile-w800.webp"
+  },
+  "/images/industry/Hospitality.jpg": {
+    "full": "/images/industry/Hospitality.webp",
+    "w800": "/images/industry/Hospitality-w800.webp"
+  },
+  "/images/industry/industry-banner-1.jpg": {
+    "full": "/images/industry/industry-banner-1.webp",
+    "w800": "/images/industry/industry-banner-1-w800.webp"
+  },
+  "/images/industry/Industry-Solution3-scaled.jpg": {
+    "full": "/images/industry/Industry-Solution3-scaled.webp",
+    "w800": "/images/industry/Industry-Solution3-scaled-w800.webp"
+  },
+  "/images/infrastructure/banner-1.png": {
+    "full": "/images/infrastructure/banner-1.webp",
+    "w800": "/images/infrastructure/banner-1-w800.webp"
+  },
+  "/images/infrastructure/cutting.jpg": {
+    "full": "/images/infrastructure/cutting.webp",
+    "w800": "/images/infrastructure/cutting-w800.webp"
+  },
+  "/images/infrastructure/dgu.jpg": {
+    "full": "/images/infrastructure/dgu.webp",
+    "w800": "/images/infrastructure/dgu-w800.webp"
+  },
+  "/images/infrastructure/infra-banner-1.jpg": {
+    "full": "/images/infrastructure/infra-banner-1.webp",
+    "w800": "/images/infrastructure/infra-banner-1-w800.webp"
+  },
+  "/images/infrastructure/infra-banner-2.jpg": {
+    "full": "/images/infrastructure/infra-banner-2.webp",
+    "w800": "/images/infrastructure/infra-banner-2-w800.webp"
+  },
+  "/images/infrastructure/infra-banner-3.jpg": {
+    "full": "/images/infrastructure/infra-banner-3.webp",
+    "w800": "/images/infrastructure/infra-banner-3-w800.webp"
+  },
+  "/images/infrastructure/infra-banner.jpg": {
+    "full": "/images/infrastructure/infra-banner.webp",
+    "w800": "/images/infrastructure/infra-banner-w800.webp"
+  },
+  "/images/infrastructure/lamination.jpg": {
+    "full": "/images/infrastructure/lamination.webp",
+    "w800": "/images/infrastructure/lamination-w800.webp"
+  },
+  "/images/infrastructure/quality-control.jpg": {
+    "full": "/images/infrastructure/quality-control.webp",
+    "w800": "/images/infrastructure/quality-control-w800.webp"
+  },
+  "/images/infrastructure/quality-lab.jpg": {
+    "full": "/images/infrastructure/quality-lab.webp",
+    "w800": "/images/infrastructure/quality-lab-w800.webp"
+  },
+  "/images/infrastructure/toughening.jpg": {
+    "full": "/images/infrastructure/toughening.webp",
+    "w800": "/images/infrastructure/toughening-w800.webp"
+  },
+  "/images/partners/abil.png": {
+    "full": "/images/partners/abil.webp"
+  },
+  "/images/partners/kessebohmer.png": {
+    "full": "/images/partners/kessebohmer.webp"
+  },
+  "/images/partners/legrand.png": {
+    "full": "/images/partners/legrand.webp"
+  },
+  "/images/partners/mantra.png": {
+    "full": "/images/partners/mantra.webp"
+  },
+  "/images/partners/saint-gobain.png": {
+    "full": "/images/partners/saint-gobain.webp"
+  },
+  "/images/partners/sleek.png": {
+    "full": "/images/partners/sleek.webp"
+  },
+  "/images/partners/solitaire.png": {
+    "full": "/images/partners/solitaire.webp"
+  },
+  "/images/prod-additional.jpg": {
+    "full": "/images/prod-additional.webp",
+    "w800": "/images/prod-additional-w800.webp"
+  },
+  "/images/prod-partitions.jpg": {
+    "full": "/images/prod-partitions.webp",
+    "w800": "/images/prod-partitions-w800.webp"
+  },
+  "/images/prod-structural.jpg": {
+    "full": "/images/prod-structural.webp",
+    "w800": "/images/prod-structural-w800.webp"
+  },
+  "/images/prod-windows.jpg": {
+    "full": "/images/prod-windows.webp",
+    "w800": "/images/prod-windows-w800.webp"
+  },
+  "/images/products/acoustic-lami-glass.png": {
+    "full": "/images/products/acoustic-lami-glass.webp"
+  },
+  "/images/products/back-painted-glass.png": {
+    "full": "/images/products/back-painted-glass.webp"
+  },
+  "/images/products/banner12.jpg": {
+    "full": "/images/products/banner12.webp"
+  },
+  "/images/products/ceramic-glass.png": {
+    "full": "/images/products/ceramic-glass.webp"
+  },
+  "/images/products/clear-glass.png": {
+    "full": "/images/products/clear-glass.webp"
+  },
+  "/images/products/details/acoustic-boardroom.jpg": {
+    "full": "/images/products/details/acoustic-boardroom.webp"
+  },
+  "/images/products/details/acoustic-hero-wide.jpg": {
+    "full": "/images/products/details/acoustic-hero-wide.webp"
+  },
+  "/images/products/details/Airports.png": {
+    "full": "/images/products/details/Airports.webp"
+  },
+  "/images/products/details/architectural-interior.png": {
+    "full": "/images/products/details/architectural-interior.webp"
+  },
+  "/images/products/details/architecture-hospitals.png": {
+    "full": "/images/products/details/architecture-hospitals.webp"
+  },
+  "/images/products/details/architecture.png": {
+    "full": "/images/products/details/architecture.webp"
+  },
+  "/images/products/details/automotive.png": {
+    "full": "/images/products/details/automotive.webp"
+  },
+  "/images/products/details/balconies.png": {
+    "full": "/images/products/details/balconies.webp"
+  },
+  "/images/products/details/balmoral-by-riverside.jpg": {
+    "full": "/images/products/details/balmoral-by-riverside.webp"
+  },
+  "/images/products/details/bathrooms.png": {
+    "full": "/images/products/details/bathrooms.webp"
+  },
+  "/images/products/details/ceramic-frit.jpg": {
+    "full": "/images/products/details/ceramic-frit.webp"
+  },
+  "/images/products/details/dgu-facade.jpg": {
+    "full": "/images/products/details/dgu-facade.webp"
+  },
+  "/images/products/details/display-showcases.png": {
+    "full": "/images/products/details/display-showcases.webp"
+  },
+  "/images/products/details/doors-1.png": {
+    "full": "/images/products/details/doors-1.webp"
+  },
+  "/images/products/details/doors-2.png": {
+    "full": "/images/products/details/doors-2.webp"
+  },
+  "/images/products/details/exterior-windows.png": {
+    "full": "/images/products/details/exterior-windows.webp"
+  },
+  "/images/products/details/facades-1.png": {
+    "full": "/images/products/details/facades-1.webp"
+  },
+  "/images/products/details/facades-3.png": {
+    "full": "/images/products/details/facades-3.webp"
+  },
+  "/images/products/details/FACADES-REFLECTIVE-GLASS.png": {
+    "full": "/images/products/details/FACADES-REFLECTIVE-GLASS.webp"
+  },
+  "/images/products/details/facades-reflective.png": {
+    "full": "/images/products/details/facades-reflective.webp"
+  },
+  "/images/products/details/facades.png": {
+    "full": "/images/products/details/facades.webp"
+  },
+  "/images/products/details/fire-doors.jpg": {
+    "full": "/images/products/details/fire-doors.webp"
+  },
+  "/images/products/details/frosted-bathroom.jpg": {
+    "full": "/images/products/details/frosted-bathroom.webp"
+  },
+  "/images/products/details/frosted-office.jpg": {
+    "full": "/images/products/details/frosted-office.webp"
+  },
+  "/images/products/details/frosted-railing.jpg": {
+    "full": "/images/products/details/frosted-railing.webp"
+  },
+  "/images/products/details/furniture.png": {
+    "full": "/images/products/details/furniture.webp"
+  },
+  "/images/products/details/ganga-platino.jpg": {
+    "full": "/images/products/details/ganga-platino.webp"
+  },
+  "/images/products/details/glass-lifts-1.png": {
+    "full": "/images/products/details/glass-lifts-1.webp"
+  },
+  "/images/products/details/high-rise-buildings.png": {
+    "full": "/images/products/details/high-rise-buildings.webp"
+  },
+  "/images/products/details/hospitality-1-2.png": {
+    "full": "/images/products/details/hospitality-1-2.webp"
+  },
+  "/images/products/details/hospitality-1.png": {
+    "full": "/images/products/details/hospitality-1.webp"
+  },
+  "/images/products/details/hospitality.jpg": {
+    "full": "/images/products/details/hospitality.webp"
+  },
+  "/images/products/details/industry-banner-1.jpg": {
+    "full": "/images/products/details/industry-banner-1.webp"
+  },
+  "/images/products/details/INTERIOR-DECOR-1.png": {
+    "full": "/images/products/details/INTERIOR-DECOR-1.webp"
+  },
+  "/images/products/details/INTERIOR-DECOR.png": {
+    "full": "/images/products/details/INTERIOR-DECOR.webp"
+  },
+  "/images/products/details/interiors.png": {
+    "full": "/images/products/details/interiors.webp"
+  },
+  "/images/products/details/kitchens.png": {
+    "full": "/images/products/details/kitchens.webp"
+  },
+  "/images/products/details/mask-group-3.png": {
+    "full": "/images/products/details/mask-group-3.webp"
+  },
+  "/images/products/details/mirror-vanity.jpg": {
+    "full": "/images/products/details/mirror-vanity.webp"
+  },
+  "/images/products/details/mirror-wall.jpg": {
+    "full": "/images/products/details/mirror-wall.webp"
+  },
+  "/images/products/details/OVERHEAD-SPACES-1.png": {
+    "full": "/images/products/details/OVERHEAD-SPACES-1.webp"
+  },
+  "/images/products/details/partitions-1.png": {
+    "full": "/images/products/details/partitions-1.webp"
+  },
+  "/images/products/details/partitions.png": {
+    "full": "/images/products/details/partitions.webp"
+  },
+  "/images/products/details/Public-Spaces.png": {
+    "full": "/images/products/details/Public-Spaces.webp"
+  },
+  "/images/products/details/RAILINGS-STAIRCASE-AND-PARTITIONS-2.png": {
+    "full": "/images/products/details/RAILINGS-STAIRCASE-AND-PARTITIONS-2.webp"
+  },
+  "/images/products/details/railings-staircase-partitions.png": {
+    "full": "/images/products/details/railings-staircase-partitions.webp"
+  },
+  "/images/products/details/railings.png": {
+    "full": "/images/products/details/railings.webp"
+  },
+  "/images/products/details/safety-doors.png": {
+    "full": "/images/products/details/safety-doors.webp"
+  },
+  "/images/products/details/sentry-fins.jpg": {
+    "full": "/images/products/details/sentry-fins.webp"
+  },
+  "/images/products/details/shopfronts.png": {
+    "full": "/images/products/details/shopfronts.webp"
+  },
+  "/images/products/details/Shower.png": {
+    "full": "/images/products/details/Shower.webp"
+  },
+  "/images/products/details/staircase.png": {
+    "full": "/images/products/details/staircase.webp"
+  },
+  "/images/products/details/tabletops.png": {
+    "full": "/images/products/details/tabletops.webp"
+  },
+  "/images/products/details/the-ark-tribeca.jpg": {
+    "full": "/images/products/details/the-ark-tribeca.webp"
+  },
+  "/images/products/details/Transport.png": {
+    "full": "/images/products/details/Transport.webp"
+  },
+  "/images/products/details/varde-abil.jpg": {
+    "full": "/images/products/details/varde-abil.webp"
+  },
+  "/images/products/details/wall-partitions-doors.png": {
+    "full": "/images/products/details/wall-partitions-doors.webp"
+  },
+  "/images/products/details/windows-1.png": {
+    "full": "/images/products/details/windows-1.webp"
+  },
+  "/images/products/details/windows-2.png": {
+    "full": "/images/products/details/windows-2.webp"
+  },
+  "/images/products/details/windows.png": {
+    "full": "/images/products/details/windows.webp"
+  },
+  "/images/products/dgu-laminated-glass.png": {
+    "full": "/images/products/dgu-laminated-glass.webp"
+  },
+  "/images/products/extra-clear-glass.png": {
+    "full": "/images/products/extra-clear-glass.webp"
+  },
+  "/images/products/fire-safety-glass.png": {
+    "full": "/images/products/fire-safety-glass.webp"
+  },
+  "/images/products/frosted-glass.png": {
+    "full": "/images/products/frosted-glass.webp"
+  },
+  "/images/products/heat-soaked-glass.jpg": {
+    "full": "/images/products/heat-soaked-glass.webp"
+  },
+  "/images/products/heroes/acoustic-lami-glass.jpg": {
+    "full": "/images/products/heroes/acoustic-lami-glass.webp",
+    "w800": "/images/products/heroes/acoustic-lami-glass-w800.webp"
+  },
+  "/images/products/heroes/ceramic-glass.jpg": {
+    "full": "/images/products/heroes/ceramic-glass.webp",
+    "w800": "/images/products/heroes/ceramic-glass-w800.webp"
+  },
+  "/images/products/heroes/clear-glass.jpg": {
+    "full": "/images/products/heroes/clear-glass.webp",
+    "w800": "/images/products/heroes/clear-glass-w800.webp"
+  },
+  "/images/products/heroes/dgu-laminated-glass.png": {
+    "full": "/images/products/heroes/dgu-laminated-glass.webp",
+    "w800": "/images/products/heroes/dgu-laminated-glass-w800.webp"
+  },
+  "/images/products/heroes/extra-clear-glass.jpg": {
+    "full": "/images/products/heroes/extra-clear-glass.webp",
+    "w800": "/images/products/heroes/extra-clear-glass-w800.webp"
+  },
+  "/images/products/heroes/fire-safety-glass.jpg": {
+    "full": "/images/products/heroes/fire-safety-glass.webp",
+    "w800": "/images/products/heroes/fire-safety-glass-w800.webp"
+  },
+  "/images/products/heroes/frosted-glass.jpg": {
+    "full": "/images/products/heroes/frosted-glass.webp",
+    "w800": "/images/products/heroes/frosted-glass-w800.webp"
+  },
+  "/images/products/heroes/heat-soaked-glass.jpg": {
+    "full": "/images/products/heroes/heat-soaked-glass.webp",
+    "w800": "/images/products/heroes/heat-soaked-glass-w800.webp"
+  },
+  "/images/products/heroes/high-performance-low-e-glass.jpg": {
+    "full": "/images/products/heroes/high-performance-low-e-glass.webp",
+    "w800": "/images/products/heroes/high-performance-low-e-glass-w800.webp"
+  },
+  "/images/products/heroes/hs-glass.jpg": {
+    "full": "/images/products/heroes/hs-glass.webp",
+    "w800": "/images/products/heroes/hs-glass-w800.webp"
+  },
+  "/images/products/heroes/insulated-glass-dgu.jpg": {
+    "full": "/images/products/heroes/insulated-glass-dgu.webp",
+    "w800": "/images/products/heroes/insulated-glass-dgu-w800.webp"
+  },
+  "/images/products/heroes/mirror-glass.jpg": {
+    "full": "/images/products/heroes/mirror-glass.webp",
+    "w800": "/images/products/heroes/mirror-glass-w800.webp"
+  },
+  "/images/products/heroes/pvb-laminated-glass.jpg": {
+    "full": "/images/products/heroes/pvb-laminated-glass.webp",
+    "w800": "/images/products/heroes/pvb-laminated-glass-w800.webp"
+  },
+  "/images/products/heroes/sentry-laminated-glass.jpg": {
+    "full": "/images/products/heroes/sentry-laminated-glass.webp",
+    "w800": "/images/products/heroes/sentry-laminated-glass-w800.webp"
+  },
+  "/images/products/heroes/skn-ultra-high-performance-glass.jpg": {
+    "full": "/images/products/heroes/skn-ultra-high-performance-glass.webp",
+    "w800": "/images/products/heroes/skn-ultra-high-performance-glass-w800.webp"
+  },
+  "/images/products/heroes/toughened-glass.png": {
+    "full": "/images/products/heroes/toughened-glass.webp",
+    "w800": "/images/products/heroes/toughened-glass-w800.webp"
+  },
+  "/images/products/high-performance-low-e-glass.png": {
+    "full": "/images/products/high-performance-low-e-glass.webp"
+  },
+  "/images/products/hs-glass.png": {
+    "full": "/images/products/hs-glass.webp"
+  },
+  "/images/products/insulated-glass-dgu.png": {
+    "full": "/images/products/insulated-glass-dgu.webp"
+  },
+  "/images/products/led-lighting-glass.png": {
+    "full": "/images/products/led-lighting-glass.webp"
+  },
+  "/images/products/mirror-glass.png": {
+    "full": "/images/products/mirror-glass.webp"
+  },
+  "/images/products/pvb-laminated-glass.png": {
+    "full": "/images/products/pvb-laminated-glass.webp"
+  },
+  "/images/products/sentry-laminated-glass.png": {
+    "full": "/images/products/sentry-laminated-glass.webp"
+  },
+  "/images/products/skn-ultra-high-performance-glass.jpg": {
+    "full": "/images/products/skn-ultra-high-performance-glass.webp"
+  },
+  "/images/products/toughened-glass-hero.png": {
+    "full": "/images/products/toughened-glass-hero.webp"
+  },
+  "/images/products/toughened-glass.png": {
+    "full": "/images/products/toughened-glass.webp"
+  },
+  "/images/projects/33-keshavkung.jpg": {
+    "full": "/images/projects/33-keshavkung.webp"
+  },
+  "/images/projects/apostrophe.jpg": {
+    "full": "/images/projects/apostrophe.webp"
+  },
+  "/images/projects/aradhya-square.jpg": {
+    "full": "/images/projects/aradhya-square.webp"
+  },
+  "/images/projects/atrium-mall.jpg": {
+    "full": "/images/projects/atrium-mall.webp"
+  },
+  "/images/projects/attalika-pune.jpg": {
+    "full": "/images/projects/attalika-pune.webp",
+    "w800": "/images/projects/attalika-pune-w800.webp"
+  },
+  "/images/projects/aurangabad-airport.jpg": {
+    "full": "/images/projects/aurangabad-airport.webp"
+  },
+  "/images/projects/bajaj-auto-sambhaji-nagar.jpg": {
+    "full": "/images/projects/bajaj-auto-sambhaji-nagar.webp"
+  },
+  "/images/projects/bajaj-auto-sambhaji-nagar.webp": {
+    "full": "/images/projects/bajaj-auto-sambhaji-nagar.webp"
+  },
+  "/images/projects/balmoral-by-riverside.jpg": {
+    "full": "/images/projects/balmoral-by-riverside.webp"
+  },
+  "/images/projects/bioaltus-gujarat.jpg": {
+    "full": "/images/projects/bioaltus-gujarat.webp",
+    "w800": "/images/projects/bioaltus-gujarat-w800.webp"
+  },
+  "/images/projects/dabolim-airport-goa.jpg": {
+    "full": "/images/projects/dabolim-airport-goa.webp"
+  },
+  "/images/projects/dnk-square-viman-nagar.jpg": {
+    "full": "/images/projects/dnk-square-viman-nagar.webp",
+    "w800": "/images/projects/dnk-square-viman-nagar-w800.webp"
+  },
+  "/images/projects/endurance-technologies-sambhaji-nagar.jpg": {
+    "full": "/images/projects/endurance-technologies-sambhaji-nagar.webp",
+    "w800": "/images/projects/endurance-technologies-sambhaji-nagar-w800.webp"
+  },
+  "/images/projects/eon-homes.jpg": {
+    "full": "/images/projects/eon-homes.webp"
+  },
+  "/images/projects/exotic-fruits-nashik.jpg": {
+    "full": "/images/projects/exotic-fruits-nashik.webp",
+    "w800": "/images/projects/exotic-fruits-nashik-w800.webp"
+  },
+  "/images/projects/ganga-platino.jpg": {
+    "full": "/images/projects/ganga-platino.webp"
+  },
+  "/images/projects/ganga-trueno.jpg": {
+    "full": "/images/projects/ganga-trueno.webp"
+  },
+  "/images/projects/gera-imperium-gateway.jpg": {
+    "full": "/images/projects/gera-imperium-gateway.webp"
+  },
+  "/images/projects/goa-airport.jpg": {
+    "full": "/images/projects/goa-airport.webp"
+  },
+  "/images/projects/hotel-trident-nariman-point.jpg": {
+    "full": "/images/projects/hotel-trident-nariman-point.webp",
+    "w800": "/images/projects/hotel-trident-nariman-point-w800.webp"
+  },
+  "/images/projects/kushwal-wall-street.jpg": {
+    "full": "/images/projects/kushwal-wall-street.webp"
+  },
+  "/images/projects/malpani-soulstrings-baner.jpg": {
+    "full": "/images/projects/malpani-soulstrings-baner.webp",
+    "w800": "/images/projects/malpani-soulstrings-baner-w800.webp"
+  },
+  "/images/projects/nyati-elysia.jpg": {
+    "full": "/images/projects/nyati-elysia.webp"
+  },
+  "/images/projects/nyati-empress.jpg": {
+    "full": "/images/projects/nyati-empress.webp"
+  },
+  "/images/projects/pune-airport.jpg": {
+    "full": "/images/projects/pune-airport.webp"
+  },
+  "/images/projects/pune-peoples-cooperative-bank.jpg": {
+    "full": "/images/projects/pune-peoples-cooperative-bank.webp"
+  },
+  "/images/projects/riverdale-grove-kharadi.jpg": {
+    "full": "/images/projects/riverdale-grove-kharadi.webp",
+    "w800": "/images/projects/riverdale-grove-kharadi-w800.webp"
+  },
+  "/images/projects/runwal-central-park-chinchwad.jpg": {
+    "full": "/images/projects/runwal-central-park-chinchwad.webp",
+    "w800": "/images/projects/runwal-central-park-chinchwad-w800.webp"
+  },
+  "/images/projects/soliatre-business-hub.jpg": {
+    "full": "/images/projects/soliatre-business-hub.webp"
+  },
+  "/images/projects/solitaire-business-hub.jpg": {
+    "full": "/images/projects/solitaire-business-hub.webp"
+  },
+  "/images/projects/srinagar-airport.jpg": {
+    "full": "/images/projects/srinagar-airport.webp"
+  },
+  "/images/projects/the-ark.jpg": {
+    "full": "/images/projects/the-ark.webp"
+  },
+  "/images/projects/the-ark.webp": {
+    "full": "/images/projects/the-ark.webp"
+  },
+  "/images/projects/the-oberoi-nariman-point.jpg": {
+    "full": "/images/projects/the-oberoi-nariman-point.webp",
+    "w800": "/images/projects/the-oberoi-nariman-point-w800.webp"
+  },
+  "/images/projects/vaidya-spaces-andheri-mumbai.jpg": {
+    "full": "/images/projects/vaidya-spaces-andheri-mumbai.webp",
+    "w800": "/images/projects/vaidya-spaces-andheri-mumbai-w800.webp"
+  },
+  "/images/projects/verde.jpg": {
+    "full": "/images/projects/verde.webp"
+  },
+  "https://media.magicglass.co.in/33-keshavkung.jpg": {
+    "full": "https://media.magicglass.co.in/33-keshavkung.webp"
+  },
+  "https://media.magicglass.co.in/Anup-Kodre.png": {
+    "full": "https://media.magicglass.co.in/Anup-Kodre.webp"
+  },
+  "https://media.magicglass.co.in/about/anup-kodre.png": {
+    "full": "https://media.magicglass.co.in/about/anup-kodre.webp"
+  },
+  "https://media.magicglass.co.in/about/manik-kodre.png": {
+    "full": "https://media.magicglass.co.in/about/manik-kodre.webp"
+  },
+  "https://media.magicglass.co.in/Manik-Kodre.png": {
+    "full": "https://media.magicglass.co.in/Manik-Kodre.webp"
+  },
+  "https://media.magicglass.co.in/about/nitish-kodre.png": {
+    "full": "https://media.magicglass.co.in/about/nitish-kodre.webp"
+  },
+  "https://media.magicglass.co.in/Nitish-Kodre.png": {
+    "full": "https://media.magicglass.co.in/Nitish-Kodre.webp"
+  },
+  "https://media.magicglass.co.in/Banner-2.png": {
+    "full": "https://media.magicglass.co.in/Banner-2.webp",
+    "w800": "https://media.magicglass.co.in/Banner-2-w800.webp"
+  },
+  "https://media.magicglass.co.in/apostrophe.jpg": {
+    "full": "https://media.magicglass.co.in/apostrophe.webp"
+  },
+  "https://media.magicglass.co.in/aradhya-square.jpg": {
+    "full": "https://media.magicglass.co.in/aradhya-square.webp"
+  },
+  "https://media.magicglass.co.in/atrium-mall.jpg": {
+    "full": "https://media.magicglass.co.in/atrium-mall.webp"
+  },
+  "https://media.magicglass.co.in/anup-kodre.png": {
+    "full": "https://media.magicglass.co.in/anup-kodre.webp"
+  },
+  "https://media.magicglass.co.in/bajaj-auto-sambhaji-nagar.jpg": {
+    "full": "https://media.magicglass.co.in/bajaj-auto-sambhaji-nagar.webp"
+  },
+  "https://media.magicglass.co.in/aurangabad-airport.jpg": {
+    "full": "https://media.magicglass.co.in/aurangabad-airport.webp"
+  },
+  "https://media.magicglass.co.in/bajaj-auto-sambhaji-nagar.webp": {
+    "full": "https://media.magicglass.co.in/bajaj-auto-sambhaji-nagar.webp"
+  },
+  "https://media.magicglass.co.in/balmoral-by-riverside.jpg": {
+    "full": "https://media.magicglass.co.in/balmoral-by-riverside.webp"
+  },
+  "https://media.magicglass.co.in/attalika-pune.jpg": {
+    "full": "https://media.magicglass.co.in/attalika-pune.webp",
+    "w800": "https://media.magicglass.co.in/attalika-pune-w800.webp"
+  },
+  "https://media.magicglass.co.in/anp-ultimus-wakad-1796615163314.png": {
+    "full": "https://media.magicglass.co.in/anp-ultimus-wakad-1796615163314.webp",
+    "w800": "https://media.magicglass.co.in/anp-ultimus-wakad-1796615163314-w800.webp"
+  },
+  "https://media.magicglass.co.in/bioaltus-gujarat.jpg": {
+    "full": "https://media.magicglass.co.in/bioaltus-gujarat.webp",
+    "w800": "https://media.magicglass.co.in/bioaltus-gujarat-w800.webp"
+  },
+  "https://media.magicglass.co.in/ceramic-3-1796629545578.jpg": {
+    "full": "https://media.magicglass.co.in/ceramic-3-1796629545578.webp",
+    "w800": "https://media.magicglass.co.in/ceramic-3-1796629545578-w800.webp"
+  },
+  "https://media.magicglass.co.in/ceramic1-1796640930533.jpg": {
+    "full": "https://media.magicglass.co.in/ceramic1-1796640930533.webp",
+    "w800": "https://media.magicglass.co.in/ceramic1-1796640930533-w800.webp"
+  },
+  "https://media.magicglass.co.in/balmoral-by-riverside-1796093181221.png": {
+    "full": "https://media.magicglass.co.in/balmoral-by-riverside-1796093181221.webp",
+    "w800": "https://media.magicglass.co.in/balmoral-by-riverside-1796093181221-w800.webp"
+  },
+  "https://media.magicglass.co.in/ceramic3-1796640949874.jpg": {
+    "full": "https://media.magicglass.co.in/ceramic3-1796640949874.webp",
+    "w800": "https://media.magicglass.co.in/ceramic3-1796640949874-w800.webp"
+  },
+  "https://media.magicglass.co.in/ceramic2-1796629263225.jpg": {
+    "full": "https://media.magicglass.co.in/ceramic2-1796629263225.webp",
+    "w800": "https://media.magicglass.co.in/ceramic2-1796629263225-w800.webp"
+  },
+  "https://media.magicglass.co.in/ceramic2-1796640962593.jpg": {
+    "full": "https://media.magicglass.co.in/ceramic2-1796640962593.webp",
+    "w800": "https://media.magicglass.co.in/ceramic2-1796640962593-w800.webp"
+  },
+  "https://media.magicglass.co.in/cerimec1-1796628880583.jpg": {
+    "full": "https://media.magicglass.co.in/cerimec1-1796628880583.webp",
+    "w800": "https://media.magicglass.co.in/cerimec1-1796628880583-w800.webp"
+  },
+  "https://media.magicglass.co.in/banner-2.png": {
+    "full": "https://media.magicglass.co.in/banner-2.webp",
+    "w800": "https://media.magicglass.co.in/banner-2-w800.webp"
+  },
+  "https://media.magicglass.co.in/dabolim-airport-goa.jpg": {
+    "full": "https://media.magicglass.co.in/dabolim-airport-goa.webp"
+  },
+  "https://media.magicglass.co.in/contact/banner-2.png": {
+    "full": "https://media.magicglass.co.in/contact/banner-2.webp",
+    "w800": "https://media.magicglass.co.in/contact/banner-2-w800.webp"
+  },
+  "https://media.magicglass.co.in/dgu-1-1796464044621.png": {
+    "full": "https://media.magicglass.co.in/dgu-1-1796464044621.webp",
+    "w800": "https://media.magicglass.co.in/dgu-1-1796464044621-w800.webp"
+  },
+  "https://media.magicglass.co.in/dgu-3-1796464149219.png": {
+    "full": "https://media.magicglass.co.in/dgu-3-1796464149219.webp",
+    "w800": "https://media.magicglass.co.in/dgu-3-1796464149219-w800.webp"
+  },
+  "https://media.magicglass.co.in/dnk-square-1795679720821.png": {
+    "full": "https://media.magicglass.co.in/dnk-square-1795679720821.webp",
+    "w800": "https://media.magicglass.co.in/dnk-square-1795679720821-w800.webp"
+  },
+  "https://media.magicglass.co.in/dnk-square-1795679653393.png": {
+    "full": "https://media.magicglass.co.in/dnk-square-1795679653393.webp",
+    "w800": "https://media.magicglass.co.in/dnk-square-1795679653393-w800.webp"
+  },
+  "https://media.magicglass.co.in/dnk-square-1795679776988.png": {
+    "full": "https://media.magicglass.co.in/dnk-square-1795679776988.webp",
+    "w800": "https://media.magicglass.co.in/dnk-square-1795679776988-w800.webp"
+  },
+  "https://media.magicglass.co.in/dnk-square-1795679958882.png": {
+    "full": "https://media.magicglass.co.in/dnk-square-1795679958882.webp",
+    "w800": "https://media.magicglass.co.in/dnk-square-1795679958882-w800.webp"
+  },
+  "https://media.magicglass.co.in/dnk-square-viman-nagar.jpg": {
+    "full": "https://media.magicglass.co.in/dnk-square-viman-nagar.webp",
+    "w800": "https://media.magicglass.co.in/dnk-square-viman-nagar-w800.webp"
+  },
+  "https://media.magicglass.co.in/dnk-square-1795680279486.png": {
+    "full": "https://media.magicglass.co.in/dnk-square-1795680279486.webp",
+    "w800": "https://media.magicglass.co.in/dnk-square-1795680279486-w800.webp"
+  },
+  "https://media.magicglass.co.in/endurance-technologies-sambhaji-nagar.jpg": {
+    "full": "https://media.magicglass.co.in/endurance-technologies-sambhaji-nagar.webp",
+    "w800": "https://media.magicglass.co.in/endurance-technologies-sambhaji-nagar-w800.webp"
+  },
+  "https://media.magicglass.co.in/eon-homes.jpg": {
+    "full": "https://media.magicglass.co.in/eon-homes.webp"
+  },
+  "https://media.magicglass.co.in/ganga-platino.jpg": {
+    "full": "https://media.magicglass.co.in/ganga-platino.webp"
+  },
+  "https://media.magicglass.co.in/eon-homes-1795833755459.png": {
+    "full": "https://media.magicglass.co.in/eon-homes-1795833755459.webp",
+    "w800": "https://media.magicglass.co.in/eon-homes-1795833755459-w800.webp"
+  },
+  "https://media.magicglass.co.in/exotic-fruits-nashik.jpg": {
+    "full": "https://media.magicglass.co.in/exotic-fruits-nashik.webp",
+    "w800": "https://media.magicglass.co.in/exotic-fruits-nashik-w800.webp"
+  },
+  "https://media.magicglass.co.in/exotic-fruits-midc-vinchur-nasik-1792752261457.jpg": {
+    "full": "https://media.magicglass.co.in/exotic-fruits-midc-vinchur-nasik-1792752261457.webp",
+    "w800": "https://media.magicglass.co.in/exotic-fruits-midc-vinchur-nasik-1792752261457-w800.webp"
+  },
+  "https://media.magicglass.co.in/ganga-trueno.jpg": {
+    "full": "https://media.magicglass.co.in/ganga-trueno.webp"
+  },
+  "https://media.magicglass.co.in/gera-imperium-gateway.jpg": {
+    "full": "https://media.magicglass.co.in/gera-imperium-gateway.webp"
+  },
+  "https://media.magicglass.co.in/gemini_generated_image_ea9bucea9bucea9b-1796624677582.png": {
+    "full": "https://media.magicglass.co.in/gemini_generated_image_ea9bucea9bucea9b-1796624677582.webp",
+    "w800": "https://media.magicglass.co.in/gemini_generated_image_ea9bucea9bucea9b-1796624677582-w800.webp"
+  },
+  "https://media.magicglass.co.in/gemini_generated_image_spu76bspu76bspu7-1796466155395.png": {
+    "full": "https://media.magicglass.co.in/gemini_generated_image_spu76bspu76bspu7-1796466155395.webp",
+    "w800": "https://media.magicglass.co.in/gemini_generated_image_spu76bspu76bspu7-1796466155395-w800.webp"
+  },
+  "https://media.magicglass.co.in/ganga-trueno-1796092735988.png": {
+    "full": "https://media.magicglass.co.in/ganga-trueno-1796092735988.webp",
+    "w800": "https://media.magicglass.co.in/ganga-trueno-1796092735988-w800.webp"
+  },
+  "https://media.magicglass.co.in/goa-airport.jpg": {
+    "full": "https://media.magicglass.co.in/goa-airport.webp"
+  },
+  "https://media.magicglass.co.in/glasston-loading-1796463778341.png": {
+    "full": "https://media.magicglass.co.in/glasston-loading-1796463778341.webp",
+    "w800": "https://media.magicglass.co.in/glasston-loading-1796463778341-w800.webp"
+  },
+  "https://media.magicglass.co.in/glaston-unload-1796463823835.png": {
+    "full": "https://media.magicglass.co.in/glaston-unload-1796463823835.webp",
+    "w800": "https://media.magicglass.co.in/glaston-unload-1796463823835-w800.webp"
+  },
+  "https://media.magicglass.co.in/gujrat-guardian-1796878482415.jpeg": {
+    "full": "https://media.magicglass.co.in/gujrat-guardian-1796878482415.webp",
+    "w800": "https://media.magicglass.co.in/gujrat-guardian-1796878482415-w800.webp"
+  },
+  "https://media.magicglass.co.in/gemini_generated_image_1lwx9z1lwx9z1lwx-1796625573177.png": {
+    "full": "https://media.magicglass.co.in/gemini_generated_image_1lwx9z1lwx9z1lwx-1796625573177.webp",
+    "w800": "https://media.magicglass.co.in/gemini_generated_image_1lwx9z1lwx9z1lwx-1796625573177-w800.webp"
+  },
+  "https://media.magicglass.co.in/icl-project-supa-midc.jpg": {
+    "full": "https://media.magicglass.co.in/icl-project-supa-midc.webp"
+  },
+  "https://media.magicglass.co.in/hotel-trident-nariman-point-1792752223679.jpg": {
+    "full": "https://media.magicglass.co.in/hotel-trident-nariman-point-1792752223679.webp",
+    "w800": "https://media.magicglass.co.in/hotel-trident-nariman-point-1792752223679-w800.webp"
+  },
+  "https://media.magicglass.co.in/hotel-trident-nariman-point.jpg": {
+    "full": "https://media.magicglass.co.in/hotel-trident-nariman-point.webp",
+    "w800": "https://media.magicglass.co.in/hotel-trident-nariman-point-w800.webp"
+  },
+  "https://media.magicglass.co.in/img_2287-1796625596805.png": {
+    "full": "https://media.magicglass.co.in/img_2287-1796625596805.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/dgu.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/dgu.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/dgu-w800.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/cutting.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/cutting.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/cutting-w800.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/infra-banner-1.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/infra-banner-1.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/infra-banner-1-w800.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/infra-banner-2.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/infra-banner-2.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/infra-banner-2-w800.webp"
+  },
+  "https://media.magicglass.co.in/infra-1796613792221.png": {
+    "full": "https://media.magicglass.co.in/infra-1796613792221.webp",
+    "w800": "https://media.magicglass.co.in/infra-1796613792221-w800.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/infra-banner-3.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/infra-banner-3.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/infra-banner-3-w800.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/infra-banner.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/infra-banner.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/infra-banner-w800.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/lamination.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/lamination.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/lamination-w800.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/quality-control.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/quality-control.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/quality-control-w800.webp"
+  },
+  "https://media.magicglass.co.in/kushwal-wall-street.jpg": {
+    "full": "https://media.magicglass.co.in/kushwal-wall-street.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/quality-lab.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/quality-lab.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/quality-lab-w800.webp"
+  },
+  "https://media.magicglass.co.in/infrastructure/toughening.jpg": {
+    "full": "https://media.magicglass.co.in/infrastructure/toughening.webp",
+    "w800": "https://media.magicglass.co.in/infrastructure/toughening-w800.webp"
+  },
+  "https://media.magicglass.co.in/lamination-1796463913979.png": {
+    "full": "https://media.magicglass.co.in/lamination-1796463913979.webp",
+    "w800": "https://media.magicglass.co.in/lamination-1796463913979-w800.webp"
+  },
+  "https://media.magicglass.co.in/lodha-bella-vita-nibm-road-1796614834899.png": {
+    "full": "https://media.magicglass.co.in/lodha-bella-vita-nibm-road-1796614834899.webp",
+    "w800": "https://media.magicglass.co.in/lodha-bella-vita-nibm-road-1796614834899-w800.webp"
+  },
+  "https://media.magicglass.co.in/magic-glass-1796462343046.jpeg": {
+    "full": "https://media.magicglass.co.in/magic-glass-1796462343046.webp",
+    "w800": "https://media.magicglass.co.in/magic-glass-1796462343046-w800.webp"
+  },
+  "https://media.magicglass.co.in/lodha-estilo-kharadi-1796614543224.png": {
+    "full": "https://media.magicglass.co.in/lodha-estilo-kharadi-1796614543224.webp",
+    "w800": "https://media.magicglass.co.in/lodha-estilo-kharadi-1796614543224-w800.webp"
+  },
+  "https://media.magicglass.co.in/lodha-magnus-hinjewadi-pune-1796615977977.png": {
+    "full": "https://media.magicglass.co.in/lodha-magnus-hinjewadi-pune-1796615977977.webp",
+    "w800": "https://media.magicglass.co.in/lodha-magnus-hinjewadi-pune-1796615977977-w800.webp"
+  },
+  "https://media.magicglass.co.in/magic-glass-1796464583805.png": {
+    "full": "https://media.magicglass.co.in/magic-glass-1796464583805.webp",
+    "w800": "https://media.magicglass.co.in/magic-glass-1796464583805-w800.webp"
+  },
+  "https://media.magicglass.co.in/manik-kodre.png": {
+    "full": "https://media.magicglass.co.in/manik-kodre.webp"
+  },
+  "https://media.magicglass.co.in/magic-glass-1796464746804.png": {
+    "full": "https://media.magicglass.co.in/magic-glass-1796464746804.webp",
+    "w800": "https://media.magicglass.co.in/magic-glass-1796464746804-w800.webp"
+  },
+  "https://media.magicglass.co.in/mirror-1796620149394.jpg": {
+    "full": "https://media.magicglass.co.in/mirror-1796620149394.webp",
+    "w800": "https://media.magicglass.co.in/mirror-1796620149394-w800.webp"
+  },
+  "https://media.magicglass.co.in/malpani-soulstrings-baner.jpg": {
+    "full": "https://media.magicglass.co.in/malpani-soulstrings-baner.webp",
+    "w800": "https://media.magicglass.co.in/malpani-soulstrings-baner-w800.webp"
+  },
+  "https://media.magicglass.co.in/nitish-kodre.png": {
+    "full": "https://media.magicglass.co.in/nitish-kodre.webp"
+  },
+  "https://media.magicglass.co.in/mirror-1796626791172.jpg": {
+    "full": "https://media.magicglass.co.in/mirror-1796626791172.webp",
+    "w800": "https://media.magicglass.co.in/mirror-1796626791172-w800.webp"
+  },
+  "https://media.magicglass.co.in/nyati-elysia.jpg": {
+    "full": "https://media.magicglass.co.in/nyati-elysia.webp"
+  },
+  "https://media.magicglass.co.in/nyati-empress.jpg": {
+    "full": "https://media.magicglass.co.in/nyati-empress.webp"
+  },
+  "https://media.magicglass.co.in/mirror1-1796619373058.jpg": {
+    "full": "https://media.magicglass.co.in/mirror1-1796619373058.webp",
+    "w800": "https://media.magicglass.co.in/mirror1-1796619373058-w800.webp"
+  },
+  "https://media.magicglass.co.in/nyati-elysia-1796465408242.png": {
+    "full": "https://media.magicglass.co.in/nyati-elysia-1796465408242.webp",
+    "w800": "https://media.magicglass.co.in/nyati-elysia-1796465408242-w800.webp"
+  },
+  "https://media.magicglass.co.in/presidential-tower-pimple-saudagar-1796615416794.webp": {
+    "full": "https://media.magicglass.co.in/presidential-tower-pimple-saudagar-1796615416794.webp",
+    "w800": "https://media.magicglass.co.in/presidential-tower-pimple-saudagar-1796615416794-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/acoustic-lami-glass.png": {
+    "full": "https://media.magicglass.co.in/products/acoustic-lami-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/back-painted-glass.png": {
+    "full": "https://media.magicglass.co.in/products/back-painted-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/ceramic-glass.png": {
+    "full": "https://media.magicglass.co.in/products/ceramic-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/banner12.jpg": {
+    "full": "https://media.magicglass.co.in/products/banner12.webp",
+    "w800": "https://media.magicglass.co.in/products/banner12-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/clear-glass.png": {
+    "full": "https://media.magicglass.co.in/products/clear-glass.webp"
+  },
+  "https://media.magicglass.co.in/nyati-empress-1796466826011.png": {
+    "full": "https://media.magicglass.co.in/nyati-empress-1796466826011.webp",
+    "w800": "https://media.magicglass.co.in/nyati-empress-1796466826011-w800.webp"
+  },
+  "https://media.magicglass.co.in/paranjape-trident-towers-1796471767288.png": {
+    "full": "https://media.magicglass.co.in/paranjape-trident-towers-1796471767288.webp",
+    "w800": "https://media.magicglass.co.in/paranjape-trident-towers-1796471767288-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/Airports.png": {
+    "full": "https://media.magicglass.co.in/products/details/Airports.webp"
+  },
+  "https://media.magicglass.co.in/products/details/FACADES-REFLECTIVE-GLASS.png": {
+    "full": "https://media.magicglass.co.in/products/details/FACADES-REFLECTIVE-GLASS.webp"
+  },
+  "https://media.magicglass.co.in/products/details/INTERIOR-DECOR.png": {
+    "full": "https://media.magicglass.co.in/products/details/INTERIOR-DECOR.webp"
+  },
+  "https://media.magicglass.co.in/products/details/RAILINGS-STAIRCASE-AND-PARTITIONS-2.png": {
+    "full": "https://media.magicglass.co.in/products/details/RAILINGS-STAIRCASE-AND-PARTITIONS-2.webp"
+  },
+  "https://media.magicglass.co.in/products/details/Shower.png": {
+    "full": "https://media.magicglass.co.in/products/details/Shower.webp"
+  },
+  "https://media.magicglass.co.in/products/details/OVERHEAD-SPACES-1.png": {
+    "full": "https://media.magicglass.co.in/products/details/OVERHEAD-SPACES-1.webp"
+  },
+  "https://media.magicglass.co.in/products/details/Transport.png": {
+    "full": "https://media.magicglass.co.in/products/details/Transport.webp"
+  },
+  "https://media.magicglass.co.in/products/details/INTERIOR-DECOR-1.png": {
+    "full": "https://media.magicglass.co.in/products/details/INTERIOR-DECOR-1.webp"
+  },
+  "https://media.magicglass.co.in/products/details/architectural-interior.png": {
+    "full": "https://media.magicglass.co.in/products/details/architectural-interior.webp"
+  },
+  "https://media.magicglass.co.in/products/details/acoustic-hero-wide.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/acoustic-hero-wide.webp",
+    "w800": "https://media.magicglass.co.in/products/details/acoustic-hero-wide-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/acoustic-boardroom.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/acoustic-boardroom.webp",
+    "w800": "https://media.magicglass.co.in/products/details/acoustic-boardroom-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/architecture-hospitals.png": {
+    "full": "https://media.magicglass.co.in/products/details/architecture-hospitals.webp"
+  },
+  "https://media.magicglass.co.in/products/details/architecture.png": {
+    "full": "https://media.magicglass.co.in/products/details/architecture.webp",
+    "w800": "https://media.magicglass.co.in/products/details/architecture-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/balconies.png": {
+    "full": "https://media.magicglass.co.in/products/details/balconies.webp"
+  },
+  "https://media.magicglass.co.in/products/details/balmoral-by-riverside.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/balmoral-by-riverside.webp"
+  },
+  "https://media.magicglass.co.in/products/details/bathrooms.png": {
+    "full": "https://media.magicglass.co.in/products/details/bathrooms.webp"
+  },
+  "https://media.magicglass.co.in/products/details/automotive.png": {
+    "full": "https://media.magicglass.co.in/products/details/automotive.webp"
+  },
+  "https://media.magicglass.co.in/products/details/dgu-facade.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/dgu-facade.webp",
+    "w800": "https://media.magicglass.co.in/products/details/dgu-facade-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/display-showcases.png": {
+    "full": "https://media.magicglass.co.in/products/details/display-showcases.webp"
+  },
+  "https://media.magicglass.co.in/products/details/ceramic-frit.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/ceramic-frit.webp",
+    "w800": "https://media.magicglass.co.in/products/details/ceramic-frit-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/doors-2.png": {
+    "full": "https://media.magicglass.co.in/products/details/doors-2.webp"
+  },
+  "https://media.magicglass.co.in/products/details/exterior-windows.png": {
+    "full": "https://media.magicglass.co.in/products/details/exterior-windows.webp"
+  },
+  "https://media.magicglass.co.in/products/details/facades-1.png": {
+    "full": "https://media.magicglass.co.in/products/details/facades-1.webp"
+  },
+  "https://media.magicglass.co.in/products/details/doors-1.png": {
+    "full": "https://media.magicglass.co.in/products/details/doors-1.webp"
+  },
+  "https://media.magicglass.co.in/products/details/facades-3.png": {
+    "full": "https://media.magicglass.co.in/products/details/facades-3.webp"
+  },
+  "https://media.magicglass.co.in/products/details/facades-reflective.png": {
+    "full": "https://media.magicglass.co.in/products/details/facades-reflective.webp"
+  },
+  "https://media.magicglass.co.in/products/details/Public-Spaces.png": {
+    "full": "https://media.magicglass.co.in/products/details/Public-Spaces.webp",
+    "w800": "https://media.magicglass.co.in/products/details/Public-Spaces-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/facades.png": {
+    "full": "https://media.magicglass.co.in/products/details/facades.webp"
+  },
+  "https://media.magicglass.co.in/products/details/fire-doors.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/fire-doors.webp",
+    "w800": "https://media.magicglass.co.in/products/details/fire-doors-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/frosted-bathroom.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/frosted-bathroom.webp",
+    "w800": "https://media.magicglass.co.in/products/details/frosted-bathroom-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/frosted-office.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/frosted-office.webp",
+    "w800": "https://media.magicglass.co.in/products/details/frosted-office-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/frosted-railing.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/frosted-railing.webp",
+    "w800": "https://media.magicglass.co.in/products/details/frosted-railing-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/furniture.png": {
+    "full": "https://media.magicglass.co.in/products/details/furniture.webp"
+  },
+  "https://media.magicglass.co.in/products/details/glass-lifts-1.png": {
+    "full": "https://media.magicglass.co.in/products/details/glass-lifts-1.webp"
+  },
+  "https://media.magicglass.co.in/products/details/ganga-platino.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/ganga-platino.webp"
+  },
+  "https://media.magicglass.co.in/products/details/hospitality-1-2.png": {
+    "full": "https://media.magicglass.co.in/products/details/hospitality-1-2.webp"
+  },
+  "https://media.magicglass.co.in/products/details/high-rise-buildings.png": {
+    "full": "https://media.magicglass.co.in/products/details/high-rise-buildings.webp"
+  },
+  "https://media.magicglass.co.in/products/details/hospitality-1.png": {
+    "full": "https://media.magicglass.co.in/products/details/hospitality-1.webp"
+  },
+  "https://media.magicglass.co.in/products/details/hospitality.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/hospitality.webp",
+    "w800": "https://media.magicglass.co.in/products/details/hospitality-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/mask-group-3.png": {
+    "full": "https://media.magicglass.co.in/products/details/mask-group-3.webp"
+  },
+  "https://media.magicglass.co.in/products/details/interiors.png": {
+    "full": "https://media.magicglass.co.in/products/details/interiors.webp"
+  },
+  "https://media.magicglass.co.in/products/details/kitchens.png": {
+    "full": "https://media.magicglass.co.in/products/details/kitchens.webp"
+  },
+  "https://media.magicglass.co.in/products/details/industry-banner-1.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/industry-banner-1.webp",
+    "w800": "https://media.magicglass.co.in/products/details/industry-banner-1-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/mirror-vanity.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/mirror-vanity.webp",
+    "w800": "https://media.magicglass.co.in/products/details/mirror-vanity-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/partitions-1.png": {
+    "full": "https://media.magicglass.co.in/products/details/partitions-1.webp"
+  },
+  "https://media.magicglass.co.in/products/details/mirror-wall.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/mirror-wall.webp",
+    "w800": "https://media.magicglass.co.in/products/details/mirror-wall-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/railings-staircase-partitions.png": {
+    "full": "https://media.magicglass.co.in/products/details/railings-staircase-partitions.webp"
+  },
+  "https://media.magicglass.co.in/products/details/safety-doors.png": {
+    "full": "https://media.magicglass.co.in/products/details/safety-doors.webp"
+  },
+  "https://media.magicglass.co.in/products/details/partitions.png": {
+    "full": "https://media.magicglass.co.in/products/details/partitions.webp"
+  },
+  "https://media.magicglass.co.in/products/details/railings.png": {
+    "full": "https://media.magicglass.co.in/products/details/railings.webp"
+  },
+  "https://media.magicglass.co.in/products/details/shopfronts.png": {
+    "full": "https://media.magicglass.co.in/products/details/shopfronts.webp"
+  },
+  "https://media.magicglass.co.in/products/details/sentry-fins.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/sentry-fins.webp",
+    "w800": "https://media.magicglass.co.in/products/details/sentry-fins-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/the-ark-tribeca.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/the-ark-tribeca.webp"
+  },
+  "https://media.magicglass.co.in/products/details/staircase.png": {
+    "full": "https://media.magicglass.co.in/products/details/staircase.webp"
+  },
+  "https://media.magicglass.co.in/products/details/tabletops.png": {
+    "full": "https://media.magicglass.co.in/products/details/tabletops.webp"
+  },
+  "https://media.magicglass.co.in/products/details/windows-1.png": {
+    "full": "https://media.magicglass.co.in/products/details/windows-1.webp"
+  },
+  "https://media.magicglass.co.in/products/details/wall-partitions-doors.png": {
+    "full": "https://media.magicglass.co.in/products/details/wall-partitions-doors.webp"
+  },
+  "https://media.magicglass.co.in/products/details/varde-abil.jpg": {
+    "full": "https://media.magicglass.co.in/products/details/varde-abil.webp"
+  },
+  "https://media.magicglass.co.in/products/details/windows.png": {
+    "full": "https://media.magicglass.co.in/products/details/windows.webp"
+  },
+  "https://media.magicglass.co.in/products/fire-safety-glass.png": {
+    "full": "https://media.magicglass.co.in/products/fire-safety-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/extra-clear-glass.png": {
+    "full": "https://media.magicglass.co.in/products/extra-clear-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/frosted-glass.png": {
+    "full": "https://media.magicglass.co.in/products/frosted-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/dgu-laminated-glass.png": {
+    "full": "https://media.magicglass.co.in/products/dgu-laminated-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/heat-soaked-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heat-soaked-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/acoustic-lami-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/acoustic-lami-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/acoustic-lami-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/ceramic-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/ceramic-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/ceramic-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/clear-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/clear-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/clear-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/dgu-laminated-glass.png": {
+    "full": "https://media.magicglass.co.in/products/heroes/dgu-laminated-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/dgu-laminated-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/details/windows-2.png": {
+    "full": "https://media.magicglass.co.in/products/details/windows-2.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/extra-clear-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/extra-clear-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/extra-clear-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/fire-safety-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/fire-safety-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/fire-safety-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/frosted-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/frosted-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/frosted-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/high-performance-low-e-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/high-performance-low-e-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/high-performance-low-e-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/heat-soaked-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/heat-soaked-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/heat-soaked-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/hs-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/hs-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/hs-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/insulated-glass-dgu.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/insulated-glass-dgu.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/insulated-glass-dgu-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/pvb-laminated-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/pvb-laminated-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/pvb-laminated-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/mirror-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/mirror-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/mirror-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/sentry-laminated-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/sentry-laminated-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/sentry-laminated-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/skn-ultra-high-performance-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/heroes/skn-ultra-high-performance-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/skn-ultra-high-performance-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/high-performance-low-e-glass.png": {
+    "full": "https://media.magicglass.co.in/products/high-performance-low-e-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/insulated-glass-dgu.png": {
+    "full": "https://media.magicglass.co.in/products/insulated-glass-dgu.webp"
+  },
+  "https://media.magicglass.co.in/products/heroes/toughened-glass.png": {
+    "full": "https://media.magicglass.co.in/products/heroes/toughened-glass.webp",
+    "w800": "https://media.magicglass.co.in/products/heroes/toughened-glass-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/led-lighting-glass.png": {
+    "full": "https://media.magicglass.co.in/products/led-lighting-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/mirror-glass.png": {
+    "full": "https://media.magicglass.co.in/products/mirror-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/hs-glass.png": {
+    "full": "https://media.magicglass.co.in/products/hs-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/sentry-laminated-glass.png": {
+    "full": "https://media.magicglass.co.in/products/sentry-laminated-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/pvb-laminated-glass.png": {
+    "full": "https://media.magicglass.co.in/products/pvb-laminated-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/skn-ultra-high-performance-glass.jpg": {
+    "full": "https://media.magicglass.co.in/products/skn-ultra-high-performance-glass.webp"
+  },
+  "https://media.magicglass.co.in/products/toughened-glass.png": {
+    "full": "https://media.magicglass.co.in/products/toughened-glass.webp"
+  },
+  "https://media.magicglass.co.in/pune-airport.jpg": {
+    "full": "https://media.magicglass.co.in/pune-airport.webp"
+  },
+  "https://media.magicglass.co.in/pune-peoples-cooperative-bank.jpg": {
+    "full": "https://media.magicglass.co.in/pune-peoples-cooperative-bank.webp"
+  },
+  "https://media.magicglass.co.in/riverview-loni-kalbhor-1796627185948.jpg": {
+    "full": "https://media.magicglass.co.in/riverview-loni-kalbhor-1796627185948.webp"
+  },
+  "https://media.magicglass.co.in/riverdale-grove-kharadi.jpg": {
+    "full": "https://media.magicglass.co.in/riverdale-grove-kharadi.webp",
+    "w800": "https://media.magicglass.co.in/riverdale-grove-kharadi-w800.webp"
+  },
+  "https://media.magicglass.co.in/products/toughened-glass-hero.png": {
+    "full": "https://media.magicglass.co.in/products/toughened-glass-hero.webp"
+  },
+  "https://media.magicglass.co.in/ranwal-central-park-1795746291854.png": {
+    "full": "https://media.magicglass.co.in/ranwal-central-park-1795746291854.webp",
+    "w800": "https://media.magicglass.co.in/ranwal-central-park-1795746291854-w800.webp"
+  },
+  "https://media.magicglass.co.in/runwal-central-park-chinchwad.jpg": {
+    "full": "https://media.magicglass.co.in/runwal-central-park-chinchwad.webp",
+    "w800": "https://media.magicglass.co.in/runwal-central-park-chinchwad-w800.webp"
+  },
+  "https://media.magicglass.co.in/scene-5-1796622523930.png": {
+    "full": "https://media.magicglass.co.in/scene-5-1796622523930.webp"
+  },
+  "https://media.magicglass.co.in/riverview-loni-kalbhor-new-1796627980357.jpg": {
+    "full": "https://media.magicglass.co.in/riverview-loni-kalbhor-new-1796627980357.webp",
+    "w800": "https://media.magicglass.co.in/riverview-loni-kalbhor-new-1796627980357-w800.webp"
+  },
+  "https://media.magicglass.co.in/scene-6-1796623062758.png": {
+    "full": "https://media.magicglass.co.in/scene-6-1796623062758.webp"
+  },
+  "https://media.magicglass.co.in/soliatre-business-hub.jpg": {
+    "full": "https://media.magicglass.co.in/soliatre-business-hub.webp"
+  },
+  "https://media.magicglass.co.in/soliatre-business-hub-1795746949012.jpg": {
+    "full": "https://media.magicglass.co.in/soliatre-business-hub-1795746949012.webp",
+    "w800": "https://media.magicglass.co.in/soliatre-business-hub-1795746949012-w800.webp"
+  },
+  "https://media.magicglass.co.in/solitaire-business-hub.jpg": {
+    "full": "https://media.magicglass.co.in/solitaire-business-hub.webp"
+  },
+  "https://media.magicglass.co.in/srinagar-airport.jpg": {
+    "full": "https://media.magicglass.co.in/srinagar-airport.webp"
+  },
+  "https://media.magicglass.co.in/the-ark.webp": {
+    "full": "https://media.magicglass.co.in/the-ark.webp"
+  },
+  "https://media.magicglass.co.in/the-ark.jpg": {
+    "full": "https://media.magicglass.co.in/the-ark.webp"
+  },
+  "https://media.magicglass.co.in/verde.jpg": {
+    "full": "https://media.magicglass.co.in/verde.webp"
+  },
+  "https://media.magicglass.co.in/vaidya-spaces-andheri-mumbai.jpg": {
+    "full": "https://media.magicglass.co.in/vaidya-spaces-andheri-mumbai.webp",
+    "w800": "https://media.magicglass.co.in/vaidya-spaces-andheri-mumbai-w800.webp"
+  },
+  "https://media.magicglass.co.in/vtp-aethereus-1796471354659.jpg": {
+    "full": "https://media.magicglass.co.in/vtp-aethereus-1796471354659.webp"
+  },
+  "https://media.magicglass.co.in/the-oberoi-nariman-point.jpg": {
+    "full": "https://media.magicglass.co.in/the-oberoi-nariman-point.webp",
+    "w800": "https://media.magicglass.co.in/the-oberoi-nariman-point-w800.webp"
+  },
+  "https://media.magicglass.co.in/wp-content/uploads/2025/04/Nitish-Kodre.png": {
+    "full": "https://media.magicglass.co.in/wp-content/uploads/2025/04/Nitish-Kodre.webp"
+  },
+  "https://media.magicglass.co.in/the-ark-1796092444711.png": {
+    "full": "https://media.magicglass.co.in/the-ark-1796092444711.webp",
+    "w800": "https://media.magicglass.co.in/the-ark-1796092444711-w800.webp"
+  },
+  "https://media.magicglass.co.in/wp-content/uploads/2025/04/Manik-Kodre.png": {
+    "full": "https://media.magicglass.co.in/wp-content/uploads/2025/04/Manik-Kodre.webp"
+  },
+  "https://media.magicglass.co.in/wp-content/uploads/2025/04/Anup-Kodre.png": {
+    "full": "https://media.magicglass.co.in/wp-content/uploads/2025/04/Anup-Kodre.webp"
+  },
+  "https://media.magicglass.co.in/wp-content/uploads/2023/11/Banner-2.png": {
+    "full": "https://media.magicglass.co.in/wp-content/uploads/2023/11/Banner-2.webp",
+    "w800": "https://media.magicglass.co.in/wp-content/uploads/2023/11/Banner-2-w800.webp"
+  },
+  "https://media.magicglass.co.in/vtp-aethereus-1796471821437.png": {
+    "full": "https://media.magicglass.co.in/vtp-aethereus-1796471821437.webp",
+    "w800": "https://media.magicglass.co.in/vtp-aethereus-1796471821437-w800.webp"
+  }
+}

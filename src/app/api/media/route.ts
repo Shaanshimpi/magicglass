@@ -287,8 +287,8 @@ export async function POST(req: Request) {
         if (isConvertibleRaster) {
           const optimizedBuffer = await sharp(rawBuffer)
             .rotate()
-            .resize({ width: 1920, withoutEnlargement: true })
-            .webp({ quality: 84, effort: 4 })
+            .resize({ width: 1600, withoutEnlargement: true })
+            .webp({ quality: 80, effort: 5 })
             .toBuffer()
 
           if (optimizedBuffer.length > 0 && optimizedBuffer.length < rawBuffer.length) {
