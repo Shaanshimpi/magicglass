@@ -5,6 +5,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "prebuild": "node src/scripts/optimizeImages.mjs --local-only",
+    "optimize:images": "node src/scripts/optimizeImages.mjs",
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
     "check": "tsc --noEmit",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",

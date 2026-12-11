@@ -277,24 +277,37 @@ export async function POST(req: Request) {
           ? 'image/svg+xml'
           : 'image/jpeg')
 
-      // 1. Optimize raster uploads (resize oversized assets >1920px & transcode to WebP when smaller)
+      // 1. Optimize raster uploads (resize oversized assets >1600px, transcode to WebP, and emit -w800.webp variant)
       let width = 0
       let height = 0
       let format = ext.replace('.', '').toUpperCase()
+      let w800Buffer: Buffer | null = null
       const isConvertibleRaster = /\.(png|jpe?g|webp)$/i.test(ext)
 
       try {
         if (isConvertibleRaster) {
+          const origMeta = await sharp(rawBuffer).metadata()
           const optimizedBuffer = await sharp(rawBuffer)
             .rotate()
             .resize({ width: 1600, withoutEnlargement: true })
             .webp({ quality: 80, effort: 5 })
             .toBuffer()
 
-          if (optimizedBuffer.length > 0 && optimizedBuffer.length < rawBuffer.length) {
+          if (optimizedBuffer.length > 0 && (ext === '.webp' || optimizedBuffer.length < rawBuffer.length)) {
             buffer = optimizedBuffer
             targetExt = '.webp'
             mimeType = 'image/webp'
+
+            if ((origMeta.width || 0) > 850) {
+              const candidateW800 = await sharp(rawBuffer)
+                .rotate()
+                .resize({ width: 800, withoutEnlargement: true })
+                .webp({ quality: 78, effort: 5 })
+                .toBuffer()
+              if (candidateW800.length > 0 && candidateW800.length < optimizedBuffer.length) {
+                w800Buffer = candidateW800
+              }
+            }
           }
         }
         const meta = await sharp(buffer).metadata()
@@ -303,7 +316,10 @@ export async function POST(req: Request) {
         if (meta.format) format = meta.format.toUpperCase()
       } catch {}
 
-      const uniqueFilename = `${baseName}-${Date.now()}${targetExt}`
+      const ts = Date.now()
+      const uniqueFilename = w800Buffer
+        ? `${baseName}-wopt-${ts}${targetExt}`
+        : `${baseName}-${ts}${targetExt}`
       const aspect = height > 0 ? (width / height).toFixed(2) + ':1' : '1:1'
       const cleanName = baseName
         .replace(/[-_]+/g, ' ')
@@ -320,6 +336,18 @@ export async function POST(req: Request) {
           CacheControl: 'public, max-age=31536000, immutable',
         })
       )
+      if (w800Buffer) {
+        const w800Key = uniqueFilename.replace(/\.webp$/, '-w800.webp')
+        await r2Client.send(
+          new PutObjectCommand({
+            Bucket: R2_BUCKET,
+            Key: w800Key,
+            Body: w800Buffer,
+            ContentType: 'image/webp',
+            CacheControl: 'public, max-age=31536000, immutable',
+          })
+        )
+      }
       const publicUrl = `${R2_PUBLIC_BASE}/${r2Key}`
 
       // 3. Register in Payload CMS media collection (Uses s3Storage with disableLocalStorage: true)

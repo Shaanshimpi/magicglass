@@ -1306,5 +1306,539 @@
   "https://media.magicglass.co.in/vtp-aethereus-1796471821437.png": {
     "full": "https://media.magicglass.co.in/vtp-aethereus-1796471821437.webp",
     "w800": "https://media.magicglass.co.in/vtp-aethereus-1796471821437-w800.webp"
+  },
+  "/images/apps/glass-lifts.webp": {
+    "full": "/images/apps/glass-lifts.webp"
+  },
+  "/images/apps/overhead-spaces.webp": {
+    "full": "/images/apps/overhead-spaces.webp"
+  },
+  "/images/apps/partition.webp": {
+    "full": "/images/apps/partition.webp"
+  },
+  "/images/apps/railings.webp": {
+    "full": "/images/apps/railings.webp"
+  },
+  "/images/apps/windows.webp": {
+    "full": "/images/apps/windows.webp"
+  },
+  "/images/contact/banner-2.webp": {
+    "full": "/images/contact/banner-2.webp",
+    "w800": "/images/contact/banner-2-w800.webp"
+  },
+  "/images/craft-ceramic.webp": {
+    "full": "/images/craft-ceramic.webp",
+    "w800": "/images/craft-ceramic-w800.webp"
+  },
+  "/images/craft-dgu.webp": {
+    "full": "/images/craft-dgu.webp",
+    "w800": "/images/craft-dgu-w800.webp"
+  },
+  "/images/craft-laminated.webp": {
+    "full": "/images/craft-laminated.webp",
+    "w800": "/images/craft-laminated-w800.webp"
+  },
+  "/images/factory-cnc.webp": {
+    "full": "/images/factory-cnc.webp",
+    "w800": "/images/factory-cnc-w800.webp"
+  },
+  "/images/hero-bg.webp": {
+    "full": "/images/hero-bg.webp",
+    "w800": "/images/hero-bg-w800.webp"
+  },
+  "/images/industry/Architecture.webp": {
+    "full": "/images/industry/Architecture.webp",
+    "w800": "/images/industry/Architecture-w800.webp"
+  },
+  "/images/industry/Automobile-industry.webp": {
+    "full": "/images/industry/Automobile-industry.webp",
+    "w800": "/images/industry/Automobile-industry-w800.webp"
+  },
+  "/images/industry/Automobile.webp": {
+    "full": "/images/industry/Automobile.webp",
+    "w800": "/images/industry/Automobile-w800.webp"
+  },
+  "/images/industry/Hospitality.webp": {
+    "full": "/images/industry/Hospitality.webp",
+    "w800": "/images/industry/Hospitality-w800.webp"
+  },
+  "/images/industry/industry-banner-1.webp": {
+    "full": "/images/industry/industry-banner-1.webp",
+    "w800": "/images/industry/industry-banner-1-w800.webp"
+  },
+  "/images/industry/Industry-Solution3-scaled.webp": {
+    "full": "/images/industry/Industry-Solution3-scaled.webp",
+    "w800": "/images/industry/Industry-Solution3-scaled-w800.webp"
+  },
+  "/images/infrastructure/banner-1.webp": {
+    "full": "/images/infrastructure/banner-1.webp",
+    "w800": "/images/infrastructure/banner-1-w800.webp"
+  },
+  "/images/infrastructure/cutting.webp": {
+    "full": "/images/infrastructure/cutting.webp",
+    "w800": "/images/infrastructure/cutting-w800.webp"
+  },
+  "/images/infrastructure/dgu.webp": {
+    "full": "/images/infrastructure/dgu.webp",
+    "w800": "/images/infrastructure/dgu-w800.webp"
+  },
+  "/images/infrastructure/infra-banner-1.webp": {
+    "full": "/images/infrastructure/infra-banner-1.webp",
+    "w800": "/images/infrastructure/infra-banner-1-w800.webp"
+  },
+  "/images/infrastructure/infra-banner-2.webp": {
+    "full": "/images/infrastructure/infra-banner-2.webp",
+    "w800": "/images/infrastructure/infra-banner-2-w800.webp"
+  },
+  "/images/infrastructure/infra-banner-3.webp": {
+    "full": "/images/infrastructure/infra-banner-3.webp",
+    "w800": "/images/infrastructure/infra-banner-3-w800.webp"
+  },
+  "/images/infrastructure/infra-banner.webp": {
+    "full": "/images/infrastructure/infra-banner.webp",
+    "w800": "/images/infrastructure/infra-banner-w800.webp"
+  },
+  "/images/infrastructure/lamination.webp": {
+    "full": "/images/infrastructure/lamination.webp",
+    "w800": "/images/infrastructure/lamination-w800.webp"
+  },
+  "/images/infrastructure/quality-control.webp": {
+    "full": "/images/infrastructure/quality-control.webp",
+    "w800": "/images/infrastructure/quality-control-w800.webp"
+  },
+  "/images/infrastructure/quality-lab.webp": {
+    "full": "/images/infrastructure/quality-lab.webp",
+    "w800": "/images/infrastructure/quality-lab-w800.webp"
+  },
+  "/images/infrastructure/toughening.webp": {
+    "full": "/images/infrastructure/toughening.webp",
+    "w800": "/images/infrastructure/toughening-w800.webp"
+  },
+  "/images/prod-additional.webp": {
+    "full": "/images/prod-additional.webp",
+    "w800": "/images/prod-additional-w800.webp"
+  },
+  "/images/prod-partitions.webp": {
+    "full": "/images/prod-partitions.webp",
+    "w800": "/images/prod-partitions-w800.webp"
+  },
+  "/images/prod-structural.webp": {
+    "full": "/images/prod-structural.webp",
+    "w800": "/images/prod-structural-w800.webp"
+  },
+  "/images/prod-windows.webp": {
+    "full": "/images/prod-windows.webp",
+    "w800": "/images/prod-windows-w800.webp"
+  },
+  "/images/products/acoustic-lami-glass.webp": {
+    "full": "/images/products/acoustic-lami-glass.webp"
+  },
+  "/images/products/back-painted-glass.webp": {
+    "full": "/images/products/back-painted-glass.webp"
+  },
+  "/images/products/banner12.webp": {
+    "full": "/images/products/banner12.webp"
+  },
+  "/images/products/ceramic-glass.webp": {
+    "full": "/images/products/ceramic-glass.webp"
+  },
+  "/images/products/clear-glass.webp": {
+    "full": "/images/products/clear-glass.webp"
+  },
+  "/images/products/details/acoustic-boardroom.webp": {
+    "full": "/images/products/details/acoustic-boardroom.webp"
+  },
+  "/images/products/details/acoustic-hero-wide.webp": {
+    "full": "/images/products/details/acoustic-hero-wide.webp"
+  },
+  "/images/products/details/Airports.webp": {
+    "full": "/images/products/details/Airports.webp"
+  },
+  "/images/products/details/architectural-interior.webp": {
+    "full": "/images/products/details/architectural-interior.webp"
+  },
+  "/images/products/details/architecture-hospitals.webp": {
+    "full": "/images/products/details/architecture-hospitals.webp"
+  },
+  "/images/products/details/architecture.webp": {
+    "full": "/images/products/details/architecture.webp"
+  },
+  "/images/products/details/automotive.webp": {
+    "full": "/images/products/details/automotive.webp"
+  },
+  "/images/products/details/balconies.webp": {
+    "full": "/images/products/details/balconies.webp"
+  },
+  "/images/products/details/balmoral-by-riverside.webp": {
+    "full": "/images/products/details/balmoral-by-riverside.webp"
+  },
+  "/images/products/details/bathrooms.webp": {
+    "full": "/images/products/details/bathrooms.webp"
+  },
+  "/images/products/details/ceramic-frit.webp": {
+    "full": "/images/products/details/ceramic-frit.webp"
+  },
+  "/images/products/details/dgu-facade.webp": {
+    "full": "/images/products/details/dgu-facade.webp"
+  },
+  "/images/products/details/display-showcases.webp": {
+    "full": "/images/products/details/display-showcases.webp"
+  },
+  "/images/products/details/doors-1.webp": {
+    "full": "/images/products/details/doors-1.webp"
+  },
+  "/images/products/details/doors-2.webp": {
+    "full": "/images/products/details/doors-2.webp"
+  },
+  "/images/products/details/exterior-windows.webp": {
+    "full": "/images/products/details/exterior-windows.webp"
+  },
+  "/images/products/details/facades-1.webp": {
+    "full": "/images/products/details/facades-1.webp"
+  },
+  "/images/products/details/facades-3.webp": {
+    "full": "/images/products/details/facades-3.webp"
+  },
+  "/images/products/details/FACADES-REFLECTIVE-GLASS.webp": {
+    "full": "/images/products/details/FACADES-REFLECTIVE-GLASS.webp"
+  },
+  "/images/products/details/facades-reflective.webp": {
+    "full": "/images/products/details/facades-reflective.webp"
+  },
+  "/images/products/details/facades.webp": {
+    "full": "/images/products/details/facades.webp"
+  },
+  "/images/products/details/fire-doors.webp": {
+    "full": "/images/products/details/fire-doors.webp"
+  },
+  "/images/products/details/frosted-bathroom.webp": {
+    "full": "/images/products/details/frosted-bathroom.webp"
+  },
+  "/images/products/details/frosted-office.webp": {
+    "full": "/images/products/details/frosted-office.webp"
+  },
+  "/images/products/details/frosted-railing.webp": {
+    "full": "/images/products/details/frosted-railing.webp"
+  },
+  "/images/products/details/furniture.webp": {
+    "full": "/images/products/details/furniture.webp"
+  },
+  "/images/products/details/ganga-platino.webp": {
+    "full": "/images/products/details/ganga-platino.webp"
+  },
+  "/images/products/details/glass-lifts-1.webp": {
+    "full": "/images/products/details/glass-lifts-1.webp"
+  },
+  "/images/products/details/high-rise-buildings.webp": {
+    "full": "/images/products/details/high-rise-buildings.webp"
+  },
+  "/images/products/details/hospitality-1-2.webp": {
+    "full": "/images/products/details/hospitality-1-2.webp"
+  },
+  "/images/products/details/hospitality-1.webp": {
+    "full": "/images/products/details/hospitality-1.webp"
+  },
+  "/images/products/details/hospitality.webp": {
+    "full": "/images/products/details/hospitality.webp"
+  },
+  "/images/products/details/industry-banner-1.webp": {
+    "full": "/images/products/details/industry-banner-1.webp"
+  },
+  "/images/products/details/INTERIOR-DECOR-1.webp": {
+    "full": "/images/products/details/INTERIOR-DECOR-1.webp"
+  },
+  "/images/products/details/INTERIOR-DECOR.webp": {
+    "full": "/images/products/details/INTERIOR-DECOR.webp"
+  },
+  "/images/products/details/interiors.webp": {
+    "full": "/images/products/details/interiors.webp"
+  },
+  "/images/products/details/kitchens.webp": {
+    "full": "/images/products/details/kitchens.webp"
+  },
+  "/images/products/details/mask-group-3.webp": {
+    "full": "/images/products/details/mask-group-3.webp"
+  },
+  "/images/products/details/mirror-vanity.webp": {
+    "full": "/images/products/details/mirror-vanity.webp"
+  },
+  "/images/products/details/mirror-wall.webp": {
+    "full": "/images/products/details/mirror-wall.webp"
+  },
+  "/images/products/details/OVERHEAD-SPACES-1.webp": {
+    "full": "/images/products/details/OVERHEAD-SPACES-1.webp"
+  },
+  "/images/products/details/partitions-1.webp": {
+    "full": "/images/products/details/partitions-1.webp"
+  },
+  "/images/products/details/partitions.webp": {
+    "full": "/images/products/details/partitions.webp"
+  },
+  "/images/products/details/Public-Spaces.webp": {
+    "full": "/images/products/details/Public-Spaces.webp"
+  },
+  "/images/products/details/RAILINGS-STAIRCASE-AND-PARTITIONS-2.webp": {
+    "full": "/images/products/details/RAILINGS-STAIRCASE-AND-PARTITIONS-2.webp"
+  },
+  "/images/products/details/railings-staircase-partitions.webp": {
+    "full": "/images/products/details/railings-staircase-partitions.webp"
+  },
+  "/images/products/details/railings.webp": {
+    "full": "/images/products/details/railings.webp"
+  },
+  "/images/products/details/safety-doors.webp": {
+    "full": "/images/products/details/safety-doors.webp"
+  },
+  "/images/products/details/sentry-fins.webp": {
+    "full": "/images/products/details/sentry-fins.webp"
+  },
+  "/images/products/details/shopfronts.webp": {
+    "full": "/images/products/details/shopfronts.webp"
+  },
+  "/images/products/details/Shower.webp": {
+    "full": "/images/products/details/Shower.webp"
+  },
+  "/images/products/details/staircase.webp": {
+    "full": "/images/products/details/staircase.webp"
+  },
+  "/images/products/details/tabletops.webp": {
+    "full": "/images/products/details/tabletops.webp"
+  },
+  "/images/products/details/the-ark-tribeca.webp": {
+    "full": "/images/products/details/the-ark-tribeca.webp"
+  },
+  "/images/products/details/Transport.webp": {
+    "full": "/images/products/details/Transport.webp"
+  },
+  "/images/products/details/varde-abil.webp": {
+    "full": "/images/products/details/varde-abil.webp"
+  },
+  "/images/products/details/wall-partitions-doors.webp": {
+    "full": "/images/products/details/wall-partitions-doors.webp"
+  },
+  "/images/products/details/windows-1.webp": {
+    "full": "/images/products/details/windows-1.webp"
+  },
+  "/images/products/details/windows-2.webp": {
+    "full": "/images/products/details/windows-2.webp"
+  },
+  "/images/products/details/windows.webp": {
+    "full": "/images/products/details/windows.webp"
+  },
+  "/images/products/dgu-laminated-glass.webp": {
+    "full": "/images/products/dgu-laminated-glass.webp"
+  },
+  "/images/products/extra-clear-glass.webp": {
+    "full": "/images/products/extra-clear-glass.webp"
+  },
+  "/images/products/fire-safety-glass.webp": {
+    "full": "/images/products/fire-safety-glass.webp"
+  },
+  "/images/products/frosted-glass.webp": {
+    "full": "/images/products/frosted-glass.webp"
+  },
+  "/images/products/heat-soaked-glass.webp": {
+    "full": "/images/products/heat-soaked-glass.webp"
+  },
+  "/images/products/heroes/acoustic-lami-glass.webp": {
+    "full": "/images/products/heroes/acoustic-lami-glass.webp",
+    "w800": "/images/products/heroes/acoustic-lami-glass-w800.webp"
+  },
+  "/images/products/heroes/ceramic-glass.webp": {
+    "full": "/images/products/heroes/ceramic-glass.webp",
+    "w800": "/images/products/heroes/ceramic-glass-w800.webp"
+  },
+  "/images/products/heroes/clear-glass.webp": {
+    "full": "/images/products/heroes/clear-glass.webp",
+    "w800": "/images/products/heroes/clear-glass-w800.webp"
+  },
+  "/images/products/heroes/dgu-laminated-glass.webp": {
+    "full": "/images/products/heroes/dgu-laminated-glass.webp",
+    "w800": "/images/products/heroes/dgu-laminated-glass-w800.webp"
+  },
+  "/images/products/heroes/extra-clear-glass.webp": {
+    "full": "/images/products/heroes/extra-clear-glass.webp",
+    "w800": "/images/products/heroes/extra-clear-glass-w800.webp"
+  },
+  "/images/products/heroes/fire-safety-glass.webp": {
+    "full": "/images/products/heroes/fire-safety-glass.webp",
+    "w800": "/images/products/heroes/fire-safety-glass-w800.webp"
+  },
+  "/images/products/heroes/frosted-glass.webp": {
+    "full": "/images/products/heroes/frosted-glass.webp",
+    "w800": "/images/products/heroes/frosted-glass-w800.webp"
+  },
+  "/images/products/heroes/heat-soaked-glass.webp": {
+    "full": "/images/products/heroes/heat-soaked-glass.webp",
+    "w800": "/images/products/heroes/heat-soaked-glass-w800.webp"
+  },
+  "/images/products/heroes/high-performance-low-e-glass.webp": {
+    "full": "/images/products/heroes/high-performance-low-e-glass.webp",
+    "w800": "/images/products/heroes/high-performance-low-e-glass-w800.webp"
+  },
+  "/images/products/heroes/hs-glass.webp": {
+    "full": "/images/products/heroes/hs-glass.webp",
+    "w800": "/images/products/heroes/hs-glass-w800.webp"
+  },
+  "/images/products/heroes/insulated-glass-dgu.webp": {
+    "full": "/images/products/heroes/insulated-glass-dgu.webp",
+    "w800": "/images/products/heroes/insulated-glass-dgu-w800.webp"
+  },
+  "/images/products/heroes/mirror-glass.webp": {
+    "full": "/images/products/heroes/mirror-glass.webp",
+    "w800": "/images/products/heroes/mirror-glass-w800.webp"
+  },
+  "/images/products/heroes/pvb-laminated-glass.webp": {
+    "full": "/images/products/heroes/pvb-laminated-glass.webp",
+    "w800": "/images/products/heroes/pvb-laminated-glass-w800.webp"
+  },
+  "/images/products/heroes/sentry-laminated-glass.webp": {
+    "full": "/images/products/heroes/sentry-laminated-glass.webp",
+    "w800": "/images/products/heroes/sentry-laminated-glass-w800.webp"
+  },
+  "/images/products/heroes/skn-ultra-high-performance-glass.webp": {
+    "full": "/images/products/heroes/skn-ultra-high-performance-glass.webp",
+    "w800": "/images/products/heroes/skn-ultra-high-performance-glass-w800.webp"
+  },
+  "/images/products/heroes/toughened-glass.webp": {
+    "full": "/images/products/heroes/toughened-glass.webp",
+    "w800": "/images/products/heroes/toughened-glass-w800.webp"
+  },
+  "/images/products/high-performance-low-e-glass.webp": {
+    "full": "/images/products/high-performance-low-e-glass.webp"
+  },
+  "/images/products/hs-glass.webp": {
+    "full": "/images/products/hs-glass.webp"
+  },
+  "/images/products/insulated-glass-dgu.webp": {
+    "full": "/images/products/insulated-glass-dgu.webp"
+  },
+  "/images/products/led-lighting-glass.webp": {
+    "full": "/images/products/led-lighting-glass.webp"
+  },
+  "/images/products/mirror-glass.webp": {
+    "full": "/images/products/mirror-glass.webp"
+  },
+  "/images/products/pvb-laminated-glass.webp": {
+    "full": "/images/products/pvb-laminated-glass.webp"
+  },
+  "/images/products/sentry-laminated-glass.webp": {
+    "full": "/images/products/sentry-laminated-glass.webp"
+  },
+  "/images/products/skn-ultra-high-performance-glass.webp": {
+    "full": "/images/products/skn-ultra-high-performance-glass.webp"
+  },
+  "/images/products/toughened-glass-hero.webp": {
+    "full": "/images/products/toughened-glass-hero.webp"
+  },
+  "/images/products/toughened-glass.webp": {
+    "full": "/images/products/toughened-glass.webp"
+  },
+  "/images/projects/33-keshavkung.webp": {
+    "full": "/images/projects/33-keshavkung.webp"
+  },
+  "/images/projects/apostrophe.webp": {
+    "full": "/images/projects/apostrophe.webp"
+  },
+  "/images/projects/aradhya-square.webp": {
+    "full": "/images/projects/aradhya-square.webp"
+  },
+  "/images/projects/atrium-mall.webp": {
+    "full": "/images/projects/atrium-mall.webp"
+  },
+  "/images/projects/attalika-pune.webp": {
+    "full": "/images/projects/attalika-pune.webp",
+    "w800": "/images/projects/attalika-pune-w800.webp"
+  },
+  "/images/projects/aurangabad-airport.webp": {
+    "full": "/images/projects/aurangabad-airport.webp"
+  },
+  "/images/projects/balmoral-by-riverside.webp": {
+    "full": "/images/projects/balmoral-by-riverside.webp"
+  },
+  "/images/projects/bioaltus-gujarat.webp": {
+    "full": "/images/projects/bioaltus-gujarat.webp",
+    "w800": "/images/projects/bioaltus-gujarat-w800.webp"
+  },
+  "/images/projects/dabolim-airport-goa.webp": {
+    "full": "/images/projects/dabolim-airport-goa.webp"
+  },
+  "/images/projects/dnk-square-viman-nagar.webp": {
+    "full": "/images/projects/dnk-square-viman-nagar.webp",
+    "w800": "/images/projects/dnk-square-viman-nagar-w800.webp"
+  },
+  "/images/projects/endurance-technologies-sambhaji-nagar.webp": {
+    "full": "/images/projects/endurance-technologies-sambhaji-nagar.webp",
+    "w800": "/images/projects/endurance-technologies-sambhaji-nagar-w800.webp"
+  },
+  "/images/projects/eon-homes.webp": {
+    "full": "/images/projects/eon-homes.webp"
+  },
+  "/images/projects/exotic-fruits-nashik.webp": {
+    "full": "/images/projects/exotic-fruits-nashik.webp",
+    "w800": "/images/projects/exotic-fruits-nashik-w800.webp"
+  },
+  "/images/projects/ganga-platino.webp": {
+    "full": "/images/projects/ganga-platino.webp"
+  },
+  "/images/projects/ganga-trueno.webp": {
+    "full": "/images/projects/ganga-trueno.webp"
+  },
+  "/images/projects/gera-imperium-gateway.webp": {
+    "full": "/images/projects/gera-imperium-gateway.webp"
+  },
+  "/images/projects/goa-airport.webp": {
+    "full": "/images/projects/goa-airport.webp"
+  },
+  "/images/projects/hotel-trident-nariman-point.webp": {
+    "full": "/images/projects/hotel-trident-nariman-point.webp",
+    "w800": "/images/projects/hotel-trident-nariman-point-w800.webp"
+  },
+  "/images/projects/kushwal-wall-street.webp": {
+    "full": "/images/projects/kushwal-wall-street.webp"
+  },
+  "/images/projects/malpani-soulstrings-baner.webp": {
+    "full": "/images/projects/malpani-soulstrings-baner.webp",
+    "w800": "/images/projects/malpani-soulstrings-baner-w800.webp"
+  },
+  "/images/projects/nyati-elysia.webp": {
+    "full": "/images/projects/nyati-elysia.webp"
+  },
+  "/images/projects/nyati-empress.webp": {
+    "full": "/images/projects/nyati-empress.webp"
+  },
+  "/images/projects/pune-airport.webp": {
+    "full": "/images/projects/pune-airport.webp"
+  },
+  "/images/projects/pune-peoples-cooperative-bank.webp": {
+    "full": "/images/projects/pune-peoples-cooperative-bank.webp"
+  },
+  "/images/projects/riverdale-grove-kharadi.webp": {
+    "full": "/images/projects/riverdale-grove-kharadi.webp",
+    "w800": "/images/projects/riverdale-grove-kharadi-w800.webp"
+  },
+  "/images/projects/runwal-central-park-chinchwad.webp": {
+    "full": "/images/projects/runwal-central-park-chinchwad.webp",
+    "w800": "/images/projects/runwal-central-park-chinchwad-w800.webp"
+  },
+  "/images/projects/soliatre-business-hub.webp": {
+    "full": "/images/projects/soliatre-business-hub.webp"
+  },
+  "/images/projects/solitaire-business-hub.webp": {
+    "full": "/images/projects/solitaire-business-hub.webp"
+  },
+  "/images/projects/srinagar-airport.webp": {
+    "full": "/images/projects/srinagar-airport.webp"
+  },
+  "/images/projects/the-oberoi-nariman-point.webp": {
+    "full": "/images/projects/the-oberoi-nariman-point.webp",
+    "w800": "/images/projects/the-oberoi-nariman-point-w800.webp"
+  },
+  "/images/projects/vaidya-spaces-andheri-mumbai.webp": {
+    "full": "/images/projects/vaidya-spaces-andheri-mumbai.webp",
+    "w800": "/images/projects/vaidya-spaces-andheri-mumbai-w800.webp"
+  },
+  "/images/projects/verde.webp": {
+    "full": "/images/projects/verde.webp"
   }
 }

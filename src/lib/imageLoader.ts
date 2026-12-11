@@ -39,5 +39,15 @@ export default function imageLoader({
     return suffix ? `${resolved}${suffix}` : resolved
   }
 
+  // Future uploads created via /api/media with -wopt- marker include a -w800.webp sibling in R2
+  if (
+    width <= 828 &&
+    cleanUrl.includes('-wopt-') &&
+    cleanUrl.toLowerCase().endsWith('.webp')
+  ) {
+    const w800Url = cleanUrl.replace(/\.webp$/i, '-w800.webp')
+    return suffix ? `${w800Url}${suffix}` : w800Url
+  }
+
   return src
 }
